@@ -5,69 +5,57 @@ import DocsPager from "@components/navigation/docs-pager/DocsPager.astro";
 import GuideProtection from "@components/navigation/guide-protection/GuideProtection.astro";
 import PageFeedback from "@components/navigation/page-feedback/PageFeedback.astro";
 import Toc from "@components/navigation/toc/Toc.astro";
-import MainComponent from "@components/utils/MainComponent.astro";
 import { mdxComponents } from "@components/utils/mdxComponents";
 import pageTools from "@data/pageTools.json";
 import Docs from "@layouts/Docs.astro";
 import { markdownHref } from "@utils/docsMarkdown";
 import { docHref, findCrumbs, findPager, getDocsNav } from "@utils/docsNav";
 import { gitLastModified } from "@utils/gitDates.mjs";
+import { isGuideRequestAuthorized } from "@utils/guideAuth";
+import { extractGuideTeaser } from "@utils/guideTeaser";
 import { editPageUrl } from "@utils/repository";
 import { getCollection, render, type CollectionEntry } from "astro:content";
 
-export async function getStaticPaths() {
-  const [pages, docs] = await Promise.all([getCollection("pages"), getCollection("docs")]);
+export const prerender = false;
 
-  const paths = [
-    ...pages.map((page: CollectionEntry<"pages">) => ({
-      params: { slug: page.id.replace(/\/?index$/, "") || undefined },
-      props: { page, doc: undefined },
-    })),
-    ...docs.map((doc: CollectionEntry<"docs">) => ({
-      params: { slug: doc.id.replace(/\/?index$/, "") || undefined },
-      props: { page: undefined, doc },
-    })),
-  ];
+const rawSlug = (Astro.params.slug ?? "").replace(/^\/+|\/+$/g, "");
+const docs = await getCollection("docs");
+const doc = docs.find(
+  (entry: CollectionEntry<"docs">) => entry.id.replace(/\/?index$/, "") === rawSlug
+);
 
-  const seen = new Map<string, string>();
-
-  for (const path of paths) {
-    const key = path.params.slug ?? "";
-    const source = path.props.doc ? "src/content/docs" : "src/content/pages";
-
-    if (seen.has(key)) {
-      throw new Error(
-        `Two entries claim the URL "/${key}" — ${seen.get(key)} and ${source}. Rename one.`
-      );
-    }
-
-    seen.set(key, source);
-  }
-
-  return paths;
+if (!doc) {
+  Astro.response.status = 404;
+  return Astro.rewrite("/404");
 }
 
-type Props = {
-  page?: CollectionEntry<"pages">;
-  doc?: CollectionEntry<"docs">;
-};
+Astro.response.headers.set("Cache-Control", "no-store, private");
+Astro.response.headers.set("Vary", "Cookie, X-Guide-Token, Authorization");
 
-const { page, doc } = Astro.props as Props;
-const entry = (doc ?? page)!;
+const isUnlocked = isGuideRequestAuthorized(Astro.request, Astro.cookies);
 const nav = await getDocsNav();
-const { Content, headings } = await render(entry as CollectionEntry<"docs">);
 
-const tocHeadings = headings.filter(
-  (heading) => (heading.depth === 2 || heading.depth === 3) && heading.slug !== "footnote-label"
-);
-const hasToc = tocHeadings.length > 0;
-const showTableOfContents = Boolean(doc?.data.showTableOfContents) && hasToc;
+let Content: Awaited<ReturnType<typeof render>>["Content"] | null = null;
+let tocHeadings: Array<{ depth: number; slug: string; text: string }> = [];
 
-const href = docHref(entry.id);
+if (isUnlocked) {
+  const rendered = await render(doc);
+
+  Content = rendered.Content;
+  tocHeadings = rendered.headings.filter(
+    (heading) => (heading.depth === 2 || heading.depth === 3) && heading.slug !== "footnote-label"
+  );
+}
+
+const hasToc = isUnlocked && tocHeadings.length > 0;
+const showTableOfContents = isUnlocked && Boolean(doc.data.showTableOfContents) && hasToc;
+const teaser = isUnlocked ? "" : extractGuideTeaser(doc.body);
+
+const href = docHref(doc.id);
 const { prev, next } = findPager(nav, href);
 const crumbs = findCrumbs(nav, href);
 
-const updatedDate = doc ? gitLastModified(doc.filePath) : null;
+const updatedDate = gitLastModified(doc.filePath);
 const updated = updatedDate
   ? updatedDate.toLocaleDateString("id-ID", {
       day: "2-digit",
@@ -75,115 +63,123 @@ const updated = updatedDate
       year: "numeric",
     })
   : "";
-const editUrl = doc ? editPageUrl(doc.filePath) : "";
-const showCopyPage = Boolean(doc && doc.data.showCopyPage !== false && pageTools.copyPage.enabled);
-const showFeedback = Boolean(doc?.data.showFeedback && pageTools.feedback?.enabled);
+const editUrl = editPageUrl(doc.filePath);
+const showCopyPage =
+  isUnlocked && Boolean(doc.data.showCopyPage !== false && pageTools.copyPage.enabled);
+const showFeedback = isUnlocked && Boolean(doc.data.showFeedback && pageTools.feedback?.enabled);
 ---
 
 <Docs
   nav={nav}
-  title={entry.data.title}
-  description={entry.data.description}
-  keywords={entry.data.keywords}
-  image={entry.data.image}
-  noindex={entry.data.noindex}
-  wide={!doc || !showTableOfContents}
+  title={doc.data.title}
+  description={doc.data.description}
+  keywords={doc.data.keywords}
+  image={doc.data.image}
+  noindex={doc.data.noindex}
+  wide={!showTableOfContents}
 >
   {
     hasToc && (
       <Toc
         slot="toc"
-        class="doc-gated"
         headings={tocHeadings}
         data-toggle-hidden={showTableOfContents ? undefined : ""}
       />
     )
   }
 
-  {
-    doc ? (
-      <article class="doc">
-        <Breadcrumbs
-          class="doc-breadcrumbs"
-          items={crumbs.length > 0 ? crumbs : [{ label: doc.data.title }]}
-        />
-        <div class="doc-heading">
-          <h1
-            class="doc-title"
-            data-pagefind-meta="title"
-          >
-            {doc.data.title}
-          </h1>
+  <article class="doc">
+    <Breadcrumbs
+      class="doc-breadcrumbs"
+      items={crumbs.length > 0 ? crumbs : [{ label: doc.data.title }]}
+    />
+    <div class="doc-heading">
+      <h1
+        class="doc-title"
+        data-pagefind-meta="title"
+      >
+        {doc.data.title}
+      </h1>
+      {
+        showCopyPage && (
           <CopyPage
-            class="doc-gated"
             label={pageTools.copyPage.label}
             markdownHref={markdownHref(href)}
-            data-toggle-hidden={showCopyPage ? undefined : ""}
           />
-        </div>
+        )
+      }
+    </div>
 
-        {(updated || editUrl) && (
-          <p class="doc-meta">
-            {updated && <span>Diperbarui {updated}</span>}
-            {updated && editUrl && (
-              <span
-                class="doc-meta-separator"
-                aria-hidden="true"
-              >
-                ·
-              </span>
-            )}
-            {editUrl && <a href={editUrl}>{pageTools.editPageLabel || "Edit halaman"}</a>}
-          </p>
-        )}
+    {
+      (updated || editUrl) && (
+        <p class="doc-meta">
+          {updated && <span>Diperbarui {updated}</span>}
+          {updated && editUrl && (
+            <span
+              class="doc-meta-separator"
+              aria-hidden="true"
+            >
+              ·
+            </span>
+          )}
+          {editUrl && <a href={editUrl}>{pageTools.editPageLabel || "Edit halaman"}</a>}
+        </p>
+      )
+    }
 
-        {doc.data.description && (
-          <p
-            class="doc-lede"
-            data-pagefind-meta="description"
-            data-pagefind-weight="3"
-          >
-            {doc.data.description}
-          </p>
-        )}
+    {
+      doc.data.description && (
+        <p
+          class="doc-lede"
+          data-pagefind-meta="description"
+          data-pagefind-weight="3"
+        >
+          {doc.data.description}
+        </p>
+      )
+    }
 
-        <GuideProtection title={doc.data.title}>
+    <GuideProtection
+      title={doc.data.title}
+      unlocked={isUnlocked}
+    >
+      {
+        isUnlocked && Content ? (
           <div class="prose">
             <Content components={mdxComponents} />
           </div>
-        </GuideProtection>
+        ) : (
+          <div class="prose">
+            <p>
+              {teaser || doc.data.description || "Pratinjau panduan mSpy Android khusus member."}
+            </p>
+          </div>
+        )
+      }
+    </GuideProtection>
 
-        <div
-          class="doc-footer"
-          data-pagefind-ignore
-        >
+    <div
+      class="doc-footer"
+      data-pagefind-ignore
+    >
+      {
+        showFeedback && (
           <PageFeedback
-            class="doc-gated"
             prompt={pageTools.feedback.prompt}
             action={pageTools.feedback.action}
             inboxKey={pageTools.feedback.inboxKey}
             successMessage={pageTools.feedback.successMessage}
             page={href}
-            data-toggle-hidden={showFeedback ? undefined : ""}
           />
-          <DocsPager
-            prev={prev}
-            next={next}
-            data-toggle-hidden={doc.data.showPager ? undefined : ""}
-          />
-        </div>
-      </article>
-    ) : (
-      <>
-        {page!.data.pageSections?.length > 0 && (
-          <MainComponent sections={page!.data.pageSections} />
-        )}
-        <div class="prose">
-          <Content components={mdxComponents} />
-        </div>
-      </>
-    )
-  }
+        )
+      }
+      <DocsPager
+        prev={prev}
+        next={next}
+        data-toggle-hidden={doc.data.showPager ? undefined : ""}
+      />
+    </div>
+  </article>
 </Docs>
 
 <style is:global>

@@ -8,7 +8,8 @@ import { cpSync, existsSync, mkdirSync, readdirSync, rmSync } from "node:fs";
 import { dirname, extname, join } from "node:path";
 
 const root = join(dirname(new URL(import.meta.url).pathname), "..", "..");
-const dist = join(root, "dist");
+const clientDist = join(root, "dist", "client");
+const dist = existsSync(clientDist) ? clientDist : join(root, "dist");
 
 const IMAGE_EXTENSIONS = new Set([".avif", ".gif", ".jpeg", ".jpg", ".png", ".svg", ".webp"]);
 

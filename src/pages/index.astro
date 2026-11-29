@@ -1,0 +1,28 @@
+---
+import MainComponent from "@components/utils/MainComponent.astro";
+import Docs from "@layouts/Docs.astro";
+import { getDocsNav } from "@utils/docsNav";
+import { getEntry } from "astro:content";
+
+export const prerender = true;
+
+const page = await getEntry("pages", "index");
+
+if (!page) {
+  throw new Error("Homepage content entry src/content/pages/index.md not found.");
+}
+
+const nav = await getDocsNav();
+---
+
+<Docs
+  nav={nav}
+  title={page.data.title}
+  description={page.data.description}
+  keywords={page.data.keywords}
+  image={page.data.image}
+  noindex={page.data.noindex}
+  wide={true}
+>
+  {page.data.pageSections?.length > 0 && <MainComponent sections={page.data.pageSections} />}
+</Docs>

@@ -3,7 +3,6 @@ import AnnouncementBar from "@components/navigation/announcement-bar/Announcemen
 import DocsSidebar from "@components/navigation/docs-sidebar/DocsSidebar.astro";
 import DocsTopbar from "@components/navigation/docs-topbar/DocsTopbar.astro";
 import Footer from "@components/navigation/footer/Footer.astro";
-import GuideProtectionScript from "@components/navigation/guide-protection/GuideProtectionScript.astro";
 import CodeSurfaces from "@core-elements/code-block/CodeSurfaces.astro";
 import HeadingLinks from "@components/navigation/heading-links/HeadingLinks.astro";
 import ThemeToggleScript from "@components/navigation/theme-toggle/ThemeToggleScript.astro";
@@ -60,7 +59,6 @@ const baselineTheme = configuredTheme === "dark" ? "dark" : "light";
     slot="head"
     defaultTheme={configuredTheme}
   />
-  <GuideProtectionScript slot="head" />
   <a
     class="skip-link"
     href="#main-content"
@@ -200,7 +198,7 @@ const baselineTheme = configuredTheme === "dark" ? "dark" : "light";
 
     @media (width < 1280px) {
       /* Not `:empty`: the rail always holds the table of contents, even hidden. */
-      html[data-guide-unlocked="true"] .docs-toc-rail:has(> .toc:not([data-toggle-hidden])) {
+      .docs-toc-rail:has(> .toc:not([data-toggle-hidden])) {
         padding-top: var(--spacing-xl);
       }
     }

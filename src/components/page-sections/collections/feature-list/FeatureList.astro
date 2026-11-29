@@ -1,12 +1,15 @@
 ---
 import CustomSection from "@builders/custom-section/CustomSection.astro";
 import Heading from "@core-elements/heading/Heading.astro";
+import Icon from "@core-elements/icon/Icon.astro";
 import SimpleText from "@core-elements/simple-text/SimpleText.astro";
 import Text from "@core-elements/text/Text.astro";
 
 type FeatureItem = {
+  icon?: string;
   title?: string;
   description?: string;
+  details?: string[];
 };
 
 const {
@@ -17,7 +20,7 @@ const {
   alignmentHorizontal = "start",
   items = [],
   columns = 2,
-  gap = "md",
+  gap = "lg",
   rounded = false,
   sectionLabel,
   maxContentWidth = "2xl",
@@ -25,7 +28,7 @@ const {
   paddingVertical = "4xl",
   colorScheme = "inherit",
   lockColorScheme = false,
-  backgroundColor = "surface",
+  backgroundColor = "base",
   background,
   class: className,
   _component,
@@ -72,8 +75,29 @@ const {
         <ul class="feature-list-grid">
           {items?.map((item: FeatureItem) => (
             <li class="feature-list-item">
-              <h3 class="feature-list-item-title">{item.title}</h3>
+              <div class="feature-list-item-header">
+                {item.icon && (
+                  <span
+                    class="feature-list-item-icon-wrap"
+                    aria-hidden="true"
+                  >
+                    <Icon
+                      name={item.icon}
+                      size="none"
+                      class="feature-list-item-icon"
+                    />
+                  </span>
+                )}
+                <h3 class="feature-list-item-title">{item.title}</h3>
+              </div>
               {item.description && <p class="feature-list-item-description">{item.description}</p>}
+              {item.details && item.details.length > 0 && (
+                <ul class="feature-list-item-details">
+                  {item.details.map((detail) => (
+                    <li>{detail}</li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>
@@ -136,18 +160,33 @@ const {
       }
 
       .feature-list-item {
-        background-color: var(--color-bg);
+        background-color: transparent;
         border: var(--border-width-sm) solid var(--color-border);
         border-radius: var(--radius-md);
         display: flex;
         flex-direction: column;
-        gap: var(--spacing-xs);
+        gap: var(--spacing-sm);
         margin: 0;
-        padding: var(--spacing-lg);
+        padding: var(--spacing-xl);
+        transition: border-color var(--animation-fast) var(--ease-out);
+
+        &:hover {
+          border-color: var(--color-border-strong);
+        }
       }
 
-      &:has(> .outer-content > .background.bg-base) .feature-list-item {
-        background-color: var(--color-bg-surface);
+      .feature-list-item-header {
+        align-items: center;
+        display: flex;
+        gap: var(--spacing-sm);
+      }
+
+      .feature-list-item-icon-wrap {
+        align-items: center;
+        color: var(--color-text-strong);
+        display: inline-flex;
+        flex: none;
+        font-size: var(--font-size-lg);
       }
 
       .feature-list-item-title {
@@ -163,6 +202,23 @@ const {
         font-size: var(--font-size-sm);
         line-height: var(--line-height-relaxed);
         margin: 0;
+      }
+
+      .feature-list-item-details {
+        border-top: var(--border-width-sm) solid var(--color-border-subtle);
+        color: var(--color-text-muted);
+        display: flex;
+        flex-direction: column;
+        font-size: var(--font-size-xs);
+        gap: var(--spacing-xs);
+        line-height: var(--line-height-relaxed);
+        list-style: disc;
+        margin: var(--spacing-xs) 0 0;
+        padding: var(--spacing-sm) 0 0 var(--spacing-md);
+
+        li::marker {
+          color: var(--color-text-faint);
+        }
       }
     }
   }

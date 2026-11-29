@@ -1,6 +1,6 @@
 /**
- * Fail on any internal href in `dist/` with no matching file; warn on orphan pages
- * (in practice a page with no `group` that nothing links to).
+ * Fail on any internal href in built static HTML with no matching file or SSR doc route;
+ * warn on orphan pages (in practice a page with no `group` that nothing links to).
  *
  *   node scripts/check/links.mjs
  */
@@ -10,7 +10,8 @@ import { join } from "node:path";
 import { glob } from "glob";
 
 const root = join(import.meta.dirname, "..", "..");
-const dist = join(root, "dist");
+const distRoot = join(root, "dist");
+const clientDist = join(distRoot, "client");
 
 // A build older than any of these is a false pass.
 const SOURCES = ["src", "public", "astro.config.mjs", "site-fonts.mjs"];
@@ -35,7 +36,7 @@ async function newestMtime(target) {
 }
 
 async function staleReason() {
-  if (!existsSync(dist)) return "dist/ not found";
+  if (!existsSync(distRoot)) return "dist/ not found";
 
   const built = await newestMtime("dist");
   const edited = Math.max(...(await Promise.all(SOURCES.map(newestMtime))));
@@ -49,6 +50,8 @@ if (reason) {
   console.log(`${reason} — building the site first.`);
   execSync("npx astro build", { cwd: root, stdio: "inherit" });
 }
+
+const dist = existsSync(clientDist) ? clientDist : distRoot;
 
 // `COMPONENT_PREVIEWS=true` harness pages synthesize links the site never ships.
 const HARNESS = "preview-renders/";
@@ -66,6 +69,17 @@ for (const page of pages) {
 
   known.add(url.endsWith("/") ? url : `${url}/`);
   known.add(url);
+}
+
+// Register server-rendered docs routes (`src/content/docs/*.mdx`) so static pages linking to them resolve.
+for (const docFile of await glob("**/*.mdx", { cwd: join(root, "src/content/docs") })) {
+  const slug = docFile.replace(/\.mdx$/, "").replace(/\/?index$/, "");
+  const url = slug ? `/${slug}` : "/";
+  const normalized = url.endsWith("/") ? url : `${url}/`;
+
+  known.add(url);
+  known.add(normalized);
+  known.add(`${url}.md`);
 }
 
 for (const asset of await glob("**/*", { cwd: dist, nodir: true })) known.add(`/${asset}`);
@@ -109,4 +123,6 @@ if (failures.length) {
 
 const orphanNote = orphans.length ? ` ${orphans.length} orphan page(s), see warnings above.` : "";
 
-console.log(`ok     every internal link resolves — ${pages.length} page(s) checked.${orphanNote}`);
+console.log(
+  `ok     every internal link resolves — ${pages.length} static page(s) checked.${orphanNote}`
+);

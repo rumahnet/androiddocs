@@ -1,9 +1,14 @@
 ---
 import Icon from "@core-elements/icon/Icon.astro";
 
-const { title = "Panduan", whatsappNumber = "6285111426625" } = Astro.props as {
+const {
+  title = "Panduan",
+  whatsappNumber = "6285111426625",
+  unlocked = false,
+} = Astro.props as {
   title?: string;
   whatsappNumber?: string;
+  unlocked?: boolean;
 };
 
 const whatsappText = encodeURIComponent(
@@ -15,42 +20,34 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
 <div
   class="guide-protection"
   data-guide-protection
+  data-guide-unlocked={unlocked ? "true" : "false"}
 >
-  <div
-    class="guide-access-bar"
-    data-pagefind-ignore
-  >
-    <div class="guide-access-status">
-      <Icon
-        name="lock-open"
-        size="none"
-        class="guide-access-icon"
-      />
-      <span>Akses Member Aktif</span>
-    </div>
-    <div class="guide-access-actions">
-      <button
-        type="button"
-        class="guide-text-btn"
-        data-guide-change-toggle
+  {
+    unlocked && (
+      <div
+        class="guide-access-bar"
+        data-pagefind-ignore
       >
-        Ubah PIN
-      </button>
-      <span
-        class="guide-action-sep"
-        aria-hidden="true"
-      >
-        ·
-      </span>
-      <button
-        type="button"
-        class="guide-text-btn"
-        data-guide-lock
-      >
-        Kunci Panduan
-      </button>
-    </div>
-  </div>
+        <div class="guide-access-status">
+          <Icon
+            name="lock-open"
+            size="none"
+            class="guide-access-icon"
+          />
+          <span>Akses Member Aktif</span>
+        </div>
+        <div class="guide-access-actions">
+          <button
+            type="button"
+            class="guide-text-btn"
+            data-guide-lock
+          >
+            Kunci Panduan
+          </button>
+        </div>
+      </div>
+    )
+  }
 
   <div class="guide-content-wrap">
     <div
@@ -59,248 +56,150 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
     >
       <slot />
     </div>
-    <div
-      class="guide-fade-overlay"
-      aria-hidden="true"
-    >
-    </div>
+    {
+      !unlocked && (
+        <div
+          class="guide-fade-overlay"
+          aria-hidden="true"
+        />
+      )
+    }
   </div>
 
-  <section
-    class="guide-paywall"
-    aria-labelledby="guide-paywall-heading"
-    data-pagefind-ignore
-  >
-    <div class="guide-paywall-header">
-      <p class="guide-paywall-kicker">
-        <Icon
-          name="lock-closed"
-          size="none"
-          class="guide-paywall-icon"
-        />
-        <span>Akses Panduan Khusus Member</span>
-      </p>
-      <h2
-        id="guide-paywall-heading"
-        class="guide-paywall-title"
+  {
+    !unlocked && (
+      <section
+        class="guide-paywall"
+        aria-labelledby="guide-paywall-heading"
+        data-pagefind-ignore
       >
-        Lanjutkan membaca panduan lengkap bersama www.penyadap.com.
-      </h2>
-      <p class="guide-paywall-copy">
-        Anda sedang melihat pratinjau panduan. Dapatkan akses penuh ke seluruh tutorial instalasi
-        APK mSpy Android, pengaturan izin sistem, hingga pemantauan dashboard dengan berlangganan
-        resmi.
-      </p>
-    </div>
-
-    <div class="guide-paywall-cta">
-      <a
-        href={whatsappHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="guide-whatsapp-btn"
-      >
-        <span>Berlangganan via WhatsApp · {whatsappNumber}</span>
-        <Icon
-          name="arrow-right"
-          size="none"
-        />
-      </a>
-    </div>
-
-    <div
-      class="guide-divider"
-      role="separator"
-    >
-      <span>Sudah memiliki PIN 4 angka?</span>
-    </div>
-
-    <form
-      class="guide-pin-form"
-      data-guide-unlock-form
-      novalidate
-    >
-      <div class="guide-pin-field-header">
-        <span class="guide-pin-label">Masukkan PIN Akses (4 digit)</span>
-        <button
-          type="button"
-          class="guide-text-btn"
-          data-guide-toggle-pin
-          aria-pressed="false"
-        >
-          Tampilkan
-        </button>
-      </div>
-
-      <div class="guide-pin-controls">
-        <div
-          class="guide-pin-boxes"
-          role="group"
-          aria-label="PIN 4 digit"
-        >
-          <input
-            type="password"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            maxlength="1"
-            autocomplete="one-time-code"
-            aria-label="Digit PIN pertama"
-            class="guide-pin-digit"
-            data-guide-pin-digit
-          />
-          <input
-            type="password"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            maxlength="1"
-            autocomplete="off"
-            aria-label="Digit PIN kedua"
-            class="guide-pin-digit"
-            data-guide-pin-digit
-          />
-          <input
-            type="password"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            maxlength="1"
-            autocomplete="off"
-            aria-label="Digit PIN ketiga"
-            class="guide-pin-digit"
-            data-guide-pin-digit
-          />
-          <input
-            type="password"
-            inputmode="numeric"
-            pattern="[0-9]*"
-            maxlength="1"
-            autocomplete="off"
-            aria-label="Digit PIN keempat"
-            class="guide-pin-digit"
-            data-guide-pin-digit
-          />
+        <div class="guide-paywall-header">
+          <p class="guide-paywall-kicker">
+            <Icon
+              name="lock-closed"
+              size="none"
+              class="guide-paywall-icon"
+            />
+            <span>Akses Panduan Khusus Member</span>
+          </p>
+          <h2
+            id="guide-paywall-heading"
+            class="guide-paywall-title"
+          >
+            Lanjutkan membaca panduan lengkap bersama www.penyadap.com.
+          </h2>
+          <p class="guide-paywall-copy">
+            Anda sedang melihat pratinjau panduan. Dapatkan akses penuh ke seluruh tutorial
+            instalasi APK mSpy Android, pengaturan izin sistem, hingga pemantauan dashboard dengan
+            berlangganan resmi.
+          </p>
         </div>
 
-        <button
-          type="submit"
-          class="guide-unlock-btn"
+        <div class="guide-paywall-cta">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="guide-whatsapp-btn"
+          >
+            <span>Berlangganan via WhatsApp · {whatsappNumber}</span>
+            <Icon
+              name="arrow-right"
+              size="none"
+            />
+          </a>
+        </div>
+
+        <div
+          class="guide-divider"
+          role="separator"
         >
-          Buka Panduan
-        </button>
-      </div>
+          <span>Sudah memiliki PIN 4 angka?</span>
+        </div>
 
-      <p
-        class="guide-feedback"
-        role="alert"
-        aria-live="polite"
-        data-guide-pin-feedback
-      >
-      </p>
-    </form>
-
-    <div class="guide-paywall-footer">
-      <button
-        type="button"
-        class="guide-text-btn"
-        data-guide-change-toggle
-      >
-        Ubah PIN akses
-      </button>
-    </div>
-  </section>
-
-  <section
-    class="guide-change-pin-panel"
-    aria-labelledby="guide-change-pin-heading"
-    data-guide-change-panel
-    data-pagefind-ignore
-    hidden
-  >
-    <div class="guide-change-pin-header">
-      <h3
-        id="guide-change-pin-heading"
-        class="guide-change-pin-title"
-      >
-        Ubah PIN Akses Panduan
-      </h3>
-      <p class="guide-change-pin-desc">
-        PIN terdiri dari 4 angka dan disimpan langsung di browser perangkat Anda.
-      </p>
-    </div>
-
-    <form
-      class="guide-change-pin-form"
-      data-guide-change-form
-      novalidate
-    >
-      <div class="guide-change-pin-grid">
-        <label class="guide-field">
-          <span>PIN Saat Ini</span>
-          <input
-            type="password"
-            inputmode="numeric"
-            pattern="[0-9]{4}"
-            maxlength="4"
-            placeholder="••••"
-            autocomplete="off"
-            data-guide-current-pin
-            required
-          />
-        </label>
-
-        <label class="guide-field">
-          <span>PIN Baru (4 angka)</span>
-          <input
-            type="password"
-            inputmode="numeric"
-            pattern="[0-9]{4}"
-            maxlength="4"
-            placeholder="••••"
-            autocomplete="new-password"
-            data-guide-new-pin
-            required
-          />
-        </label>
-
-        <label class="guide-field">
-          <span>Konfirmasi PIN Baru</span>
-          <input
-            type="password"
-            inputmode="numeric"
-            pattern="[0-9]{4}"
-            maxlength="4"
-            placeholder="••••"
-            autocomplete="new-password"
-            data-guide-confirm-pin
-            required
-          />
-        </label>
-      </div>
-
-      <p
-        class="guide-feedback"
-        role="status"
-        aria-live="polite"
-        data-guide-change-feedback
-      >
-      </p>
-
-      <div class="guide-change-pin-actions">
-        <button
-          type="submit"
-          class="guide-unlock-btn"
+        <form
+          class="guide-pin-form"
+          data-guide-unlock-form
+          novalidate
         >
-          Simpan PIN Baru
-        </button>
-        <button
-          type="button"
-          class="guide-secondary-btn"
-          data-guide-change-cancel
-        >
-          Tutup
-        </button>
-      </div>
-    </form>
-  </section>
+          <div class="guide-pin-field-header">
+            <span class="guide-pin-label">Masukkan PIN Akses (4 digit)</span>
+            <button
+              type="button"
+              class="guide-text-btn"
+              data-guide-toggle-pin
+              aria-pressed="false"
+            >
+              Tampilkan
+            </button>
+          </div>
+
+          <div class="guide-pin-controls">
+            <div
+              class="guide-pin-boxes"
+              role="group"
+              aria-label="PIN 4 digit"
+            >
+              <input
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="1"
+                autocomplete="one-time-code"
+                aria-label="Digit PIN pertama"
+                class="guide-pin-digit"
+                data-guide-pin-digit
+              />
+              <input
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="1"
+                autocomplete="off"
+                aria-label="Digit PIN kedua"
+                class="guide-pin-digit"
+                data-guide-pin-digit
+              />
+              <input
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="1"
+                autocomplete="off"
+                aria-label="Digit PIN ketiga"
+                class="guide-pin-digit"
+                data-guide-pin-digit
+              />
+              <input
+                type="password"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="1"
+                autocomplete="off"
+                aria-label="Digit PIN keempat"
+                class="guide-pin-digit"
+                data-guide-pin-digit
+              />
+            </div>
+
+            <button
+              type="submit"
+              class="guide-unlock-btn"
+            >
+              Buka Panduan
+            </button>
+          </div>
+
+          <p
+            class="guide-feedback"
+            role="alert"
+            aria-live="polite"
+            data-guide-pin-feedback
+          />
+        </form>
+      </section>
+    )
+  }
 </div>
 
 <script>
@@ -321,27 +220,13 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
     .guide-access-bar {
       align-items: center;
       border-bottom: var(--border-width-sm) solid var(--color-border);
-      display: none;
+      display: flex;
       flex-wrap: wrap;
       font-size: var(--font-size-xs);
       gap: var(--spacing-sm);
       justify-content: space-between;
       margin-bottom: var(--spacing-xl);
-      order: 1;
       padding-bottom: var(--spacing-sm);
-    }
-
-    html[data-guide-unlocked="true"] .guide-access-bar {
-      display: flex;
-    }
-
-    html[data-guide-unlocked="true"] .guide-change-pin-panel {
-      margin-block: 0 var(--spacing-xl);
-      order: 2;
-    }
-
-    html[data-guide-unlocked="true"] .guide-content-wrap {
-      order: 3;
     }
 
     .guide-access-status {
@@ -363,10 +248,6 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
       align-items: center;
       display: inline-flex;
       gap: var(--spacing-sm);
-    }
-
-    .guide-action-sep {
-      color: var(--color-text-faint);
     }
 
     .guide-text-btn {
@@ -395,8 +276,8 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
       position: relative;
     }
 
-    html:not([data-guide-unlocked="true"]) .guide-content-inner {
-      max-height: 15rem;
+    .guide-protection[data-guide-unlocked="false"] .guide-content-inner {
+      max-height: 11rem;
       overflow: hidden;
       pointer-events: none;
       -webkit-user-select: none;
@@ -406,29 +287,21 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
     .guide-fade-overlay {
       background: linear-gradient(to bottom, transparent, var(--color-bg) 90%);
       bottom: 0;
-      height: 8.5rem;
+      height: 6rem;
       inset-inline: 0;
       pointer-events: none;
       position: absolute;
       z-index: var(--layer-1);
     }
 
-    html[data-guide-unlocked="true"] .guide-fade-overlay {
-      display: none;
-    }
-
     .guide-paywall {
       background-color: var(--color-bg-surface);
       border: var(--border-width-sm) solid var(--color-border);
       border-radius: var(--radius-lg);
-      margin-top: calc(-1 * var(--spacing-lg));
+      margin-top: calc(-1 * var(--spacing-md));
       padding: var(--spacing-2xl) var(--spacing-xl);
       position: relative;
       z-index: var(--layer-2);
-    }
-
-    html[data-guide-unlocked="true"] .guide-paywall {
-      display: none;
     }
 
     .guide-paywall-header {
@@ -593,24 +466,6 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
       }
     }
 
-    .guide-secondary-btn {
-      background: none;
-      border: var(--border-width-sm) solid var(--color-border);
-      border-radius: var(--radius-sm);
-      color: var(--color-text-muted);
-      cursor: pointer;
-      font: inherit;
-      font-size: var(--font-size-sm);
-      font-weight: var(--font-weight-semibold);
-      height: 2.75rem;
-      padding-inline: var(--spacing-lg);
-
-      &:hover {
-        border-color: var(--color-border-strong);
-        color: var(--color-text-strong);
-      }
-    }
-
     .guide-feedback {
       font-size: var(--font-size-sm);
       margin: 0;
@@ -625,98 +480,9 @@ const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
       }
     }
 
-    .guide-paywall-footer {
-      border-top: var(--border-width-sm) solid var(--color-border);
-      margin-top: var(--spacing-md);
-      padding-top: var(--spacing-md);
-    }
-
-    .guide-change-pin-panel {
-      background-color: var(--color-bg-surface);
-      border: var(--border-width-sm) solid var(--color-border);
-      border-radius: var(--radius-md);
-      margin-block: var(--spacing-lg) var(--spacing-xl);
-      padding: var(--spacing-lg);
-    }
-
-    .guide-change-pin-panel[hidden] {
-      display: none;
-    }
-
-    .guide-change-pin-title {
-      color: var(--color-text-strong);
-      font-size: var(--font-size-md);
-      font-weight: var(--font-weight-semibold);
-      margin: 0;
-    }
-
-    .guide-change-pin-desc {
-      color: var(--color-text-muted);
-      font-size: var(--font-size-sm);
-      margin: var(--spacing-xs) 0 0;
-    }
-
-    .guide-change-pin-form {
-      display: flex;
-      flex-direction: column;
-      gap: var(--spacing-md);
-      margin-top: var(--spacing-md);
-    }
-
-    .guide-change-pin-grid {
-      display: grid;
-      gap: var(--spacing-md);
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .guide-field {
-      display: flex;
-      flex-direction: column;
-      gap: var(--spacing-xs);
-
-      span {
-        color: var(--color-text-strong);
-        font-size: var(--font-size-xs);
-        font-weight: var(--font-weight-semibold);
-      }
-
-      input {
-        background-color: var(--color-bg);
-        border: var(--border-width-sm) solid var(--color-border-inputs);
-        border-radius: var(--radius-sm);
-        color: var(--color-text-strong);
-        font-family: var(--font-mono);
-        font-size: var(--font-size-md);
-        height: 2.5rem;
-        letter-spacing: var(--letter-spacing-wide);
-        padding-inline: var(--spacing-sm);
-        width: 100%;
-
-        &:focus {
-          border-color: var(--color-accent);
-          outline: var(--focus-ring-width) var(--focus-ring-style) var(--color-focus-ring);
-          outline-offset: 1px;
-        }
-      }
-    }
-
-    .guide-change-pin-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--spacing-sm);
-    }
-
-    html:not([data-guide-unlocked="true"]) .doc-gated {
-      display: none;
-    }
-
     @media (width < 640px) {
       .guide-paywall {
         padding: var(--spacing-xl) var(--spacing-md);
-      }
-
-      .guide-change-pin-grid {
-        grid-template-columns: minmax(0, 1fr);
       }
     }
   }

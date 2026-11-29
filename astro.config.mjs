@@ -1,20 +1,23 @@
 import sitemap from "@astrojs/sitemap";
+import mdx from "@astrojs/mdx";
+import node from "@astrojs/node";
+import { satteri } from "@astrojs/markdown-satteri";
 import { defineConfig } from "astro/config";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import mdx from "@astrojs/mdx";
-
 import { siteFonts } from "./site-fonts.mjs";
+import { codeFencePlugin } from "./src/utils/codeFencePlugin.mjs";
 import { CODE_THEME } from "./src/utils/codeTheme.mjs";
 import { fenceMetaTransformer } from "./src/utils/markdown.mjs";
-import { satteri } from "@astrojs/markdown-satteri";
-import { codeFencePlugin } from "./src/utils/codeFencePlugin.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   site: "https://www.penyadap.com",
+  adapter: node({
+    mode: "standalone",
+  }),
   fonts: siteFonts,
   build: {
     inlineStylesheets: "always",

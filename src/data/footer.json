@@ -1,23 +1,22 @@
 {
   "links": [
     {
-      "name": "Changelog",
-      "path": "/changelog/"
+      "name": "Fitur mSpy",
+      "path": "/#daftar-fitur"
     },
     {
-      "name": "Config API",
-      "path": "/config-api/"
+      "name": "Penjelasan Layanan",
+      "path": "/#penjelasan-layanan-mspy"
     },
     {
-      "name": "GitHub",
-      "path": "https://github.com/CloudCannon/stratus-astro-documentation-template"
-    }
-  ],
-  "socials": [
+      "name": "FAQ",
+      "path": "/#faq"
+    },
     {
-      "icon": "social/github",
-      "link": "https://github.com/CloudCannon/stratus-astro-documentation-template"
+      "name": "Panduan",
+      "path": "/introduction/"
     }
   ],
-  "footerText": "Stratus \u2014 an Astro documentation template. MIT licensed."
+  "socials": [],
+  "footerText": "www.penyadap.com — Informasi dan panduan layanan pemantauan perangkat mSpy."
 }

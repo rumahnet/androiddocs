@@ -15,7 +15,7 @@ import { codeFencePlugin } from "./src/utils/codeFencePlugin.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  site: "https://glamorous-boar.cloudvent.net",
+  site: "https://www.penyadap.com",
   fonts: siteFonts,
   build: {
     inlineStylesheets: "always",
@@ -24,7 +24,8 @@ export default defineConfig({
     enabled: false,
   },
   server: {
-    port: 4321,
+    host: "0.0.0.0",
+    port: 3000,
   },
   image: {
     domains: [],
@@ -54,6 +55,9 @@ export default defineConfig({
     mdx(),
   ],
   vite: {
+    server: {
+      allowedHosts: true,
+    },
     build: {
       minify: "esbuild",
       // Astro builds pages with target `esnext`, so without this the CSS minifier assumes

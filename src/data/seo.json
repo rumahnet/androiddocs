@@ -1,10 +1,10 @@
 {
-  "siteName": "Stratus",
-  "url": "https://glamorous-boar.cloudvent.net",
-  "description": "A complete Astro documentation template for CloudCannon's Visual Editor: search, API reference, diagrams, media and a print layout.",
+  "siteName": "www.penyadap.com",
+  "url": "https://www.penyadap.com",
+  "description": "Informasi lengkap, daftar fitur, dan penjelasan layanan pemantauan perangkat mSpy untuk Android dan iOS dari www.penyadap.com.",
   "logoSource": "",
   "faviconSource": "/favicon.svg",
   "faviconIcoSource": "/favicon.ico",
-  "titleFormat": "{title} | Stratus",
+  "titleFormat": "{title} | www.penyadap.com",
   "twitterSite": ""
 }

@@ -1,15 +1,27 @@
 {
   "logoSource": "/src/assets/images/logo/logo-light.svg",
   "logoAlternateSource": "/src/assets/images/logo/logo-dark.svg",
-  "logoAlt": "Stratus",
-  "showVersionNumber": true,
+  "logoAlt": "www.penyadap.com",
+  "showVersionNumber": false,
   "themeToggle": true,
   "search": true,
-  "searchPlaceholder": "Search documentation…",
+  "searchPlaceholder": "Cari informasi & panduan…",
   "topbarLinks": [
     {
-      "name": "GitHub",
-      "path": "https://github.com/CloudCannon/stratus-astro-documentation-template"
+      "name": "Fitur",
+      "path": "/#daftar-fitur"
+    },
+    {
+      "name": "Layanan mSpy",
+      "path": "/#penjelasan-layanan-mspy"
+    },
+    {
+      "name": "FAQ",
+      "path": "/#faq"
+    },
+    {
+      "name": "Panduan",
+      "path": "/introduction/"
     }
   ]
 }

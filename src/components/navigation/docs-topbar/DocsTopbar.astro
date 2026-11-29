@@ -1,6 +1,4 @@
 ---
-// Regions bind to `@data[header]`, which needs `data_config.header` in
-// `cloudcannon.config.yml`; `@file[<path>]` does not answer to these paths.
 import { DOCS_NAV_TOGGLE_ID } from "@components/navigation/docs-sidebar/navToggle";
 import Search from "@components/navigation/search/Search.astro";
 import ThemeToggle from "@components/navigation/theme-toggle/ThemeToggle.astro";
@@ -50,18 +48,8 @@ const {
       alt={logoAlt}
       class="docs-topbar-logo"
       priority
-      useDefaultEditableBinding={false}
     />
-    {
-      version && (
-        <span
-          class="docs-topbar-version"
-          data-toggle-hidden={showVersionNumber ? undefined : ""}
-        >
-          {version}
-        </span>
-      )
-    }
+    {version && showVersionNumber && <span class="docs-topbar-version">{version}</span>}
   </a>
 
   <div class="docs-topbar-end">
@@ -70,32 +58,20 @@ const {
         <nav
           class="docs-topbar-links"
           aria-label="Site"
-          data-editable="array"
-          data-prop="@data[header].topbarLinks"
         >
           {topbarLinks.map((link: TopbarLink) => (
             <a
               href={link.path}
               aria-current={link.path === pathname ? "page" : undefined}
-              data-editable="array-item"
             >
-              <span
-                data-editable="text"
-                data-type="span"
-                data-prop="name"
-              >
-                {link.name}
-              </span>
+              {link.name}
             </a>
           ))}
         </nav>
       )
     }
-    <Search
-      placeholder={searchPlaceholder}
-      data-toggle-hidden={search ? undefined : ""}
-    />
-    <ThemeToggle data-toggle-hidden={themeToggle ? undefined : ""} />
+    {search && <Search placeholder={searchPlaceholder} />}
+    {themeToggle && <ThemeToggle />}
   </div>
 </header>
 
@@ -154,7 +130,6 @@ const {
       }
     }
 
-    /* Keyed off the live scheme: Image's own swap means "away from the site default". */
     html[data-theme="light"] .docs-topbar .docs-topbar-logo {
       .image-primary {
         display: block;
@@ -204,6 +179,7 @@ const {
         font-size: var(--font-size-sm);
         font-weight: var(--font-weight-semibold);
         text-decoration: none;
+        white-space: nowrap;
 
         &:hover,
         &[aria-current="page"] {

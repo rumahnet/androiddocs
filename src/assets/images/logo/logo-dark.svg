@@ -1,15 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="310" height="64" viewBox="0 0 310 64" role="img" aria-label="www.penyadap.com">
-  <defs>
-    <clipPath id="clip-penyadap-dark">
-      <rect width="64" height="64" rx="15.36" />
-    </clipPath>
-  </defs>
-  <g clip-path="url(#clip-penyadap-dark)">
-    <rect width="64" height="64" fill="#0f2421" />
-    <path d="M32 10L50 17.5V31.5C50 42.6 42.3 51.8 32 54.5C21.7 51.8 14 42.6 14 31.5V17.5L32 10Z" fill="#13a88f" />
-    <circle cx="32" cy="31" r="10.5" fill="none" stroke="#0f2421" stroke-width="2.5" stroke-opacity="0.75" />
-    <circle cx="32" cy="31" r="4.5" fill="#f2f5f4" />
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="64" viewBox="0 0 320 64" role="img" aria-label="PENYADAP.COM">
+  <title>PENYADAP.COM</title>
+  <g transform="translate(0 6) scale(0.1015625)">
+    <path fill="#f2f5f4" d="M256 56c110.532 0 200 89.451 200 200 0 110.532-89.451 200-200 200-110.532 0-200-89.451-200-200 0-110.532 89.451-200 200-200m0-48C119.033 8 8 119.033 8 256s111.033 248 248 248 248-111.033 248-248S392.967 8 256 8zm0 168c-44.183 0-80 35.817-80 80s35.817 80 80 80 80-35.817 80-80-35.817-80-80-80z"/>
   </g>
-  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.6" fill="none" stroke="#1d3b36" stroke-width="1.5" />
-  <text x="80" y="42" font-family="'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="31" font-weight="700" letter-spacing="-0.8" fill="#f2f5f4">penyadap<tspan fill="#5eead4">.com</tspan></text>
+  <text x="68" y="42" font-family="'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="29" font-weight="700" letter-spacing="0.4" fill="#f2f5f4">PENYADAP.COM</text>
 </svg>

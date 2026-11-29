@@ -5,25 +5,11 @@ import Icon from "@core-elements/icon/Icon.astro";
 const {
   title,
   contentSections,
-  useDefaultEditableBinding = false,
   isOpen = false,
   accordionName,
   _component,
-  "data-children-prop": childrenDataProp,
-  "data-prop-title": customDataPropTitle,
   ...htmlAttributes
 } = Astro.props;
-
-const effectiveChildrenProp =
-  childrenDataProp ?? (useDefaultEditableBinding ? "contentSections" : null);
-const arrayDataAttributes = effectiveChildrenProp
-  ? { "data-editable": "array", "data-prop": effectiveChildrenProp }
-  : {};
-
-const effectiveTitleProp = customDataPropTitle ?? (useDefaultEditableBinding ? "title" : null);
-const titleDataAttributes = effectiveTitleProp
-  ? { "data-editable": "text", "data-prop": effectiveTitleProp }
-  : {};
 ---
 
 <details
@@ -33,31 +19,16 @@ const titleDataAttributes = effectiveTitleProp
   {...htmlAttributes}
 >
   <summary class="accordion-item-title">
-    <span
-      class="accordion-item-title-text"
-      {...titleDataAttributes}
-    >
-      {title}
-    </span>
+    <span class="accordion-item-title-text">{title}</span>
     <Icon
       name="chevron-down"
       size="none"
       class="accordion-item-icon"
     />
   </summary>
-  <div
-    class="accordion-item-detail flow"
-    {...arrayDataAttributes}
-  >
+  <div class="accordion-item-detail flow">
     <slot>
-      {
-        contentSections && (
-          <RenderBlock
-            contentSections={contentSections}
-            useDefaultEditableBinding={!!effectiveChildrenProp}
-          />
-        )
-      }
+      {contentSections && <RenderBlock contentSections={contentSections} />}
     </slot>
   </div>
 </details>

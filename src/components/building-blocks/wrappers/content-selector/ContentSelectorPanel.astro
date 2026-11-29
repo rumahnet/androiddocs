@@ -10,15 +10,11 @@ const {
   iconName,
   iconColor,
   contentSections,
-  useDefaultEditableBinding = false,
   checked = false,
   groupName = "content-selector-tabs",
   index,
   navigationPosition = "start",
   _component,
-  "data-children-prop": childrenDataProp,
-  "data-prop-title": customDataPropTitle,
-  "data-prop-subtext": customDataPropSubtext,
   ...htmlAttributes
 } = Astro.props;
 
@@ -31,19 +27,6 @@ const uniqueId =
 const tabId = `tab-${uniqueId}`;
 const panelId = `panel-${uniqueId}`;
 const tabLabelId = `tablabel-${uniqueId}`;
-
-const effectiveChildrenProp =
-  childrenDataProp ?? (useDefaultEditableBinding ? "contentSections" : null);
-const arrayDataAttributes = effectiveChildrenProp
-  ? { "data-editable": "array", "data-prop": effectiveChildrenProp }
-  : {};
-
-const effectiveTitleProp = customDataPropTitle ?? (useDefaultEditableBinding ? "title" : null);
-const effectiveSubtextProp =
-  customDataPropSubtext ?? (useDefaultEditableBinding ? "subtext" : null);
-const subtextDataAttributes = effectiveSubtextProp
-  ? { "data-editable": "text", "data-prop": effectiveSubtextProp }
-  : {};
 ---
 
 <div
@@ -75,7 +58,6 @@ const subtextDataAttributes = effectiveSubtextProp
       iconColor={iconColor}
       alignmentHorizontal={navigationPosition === "top" ? "center" : "start"}
       class="content-selector-tab-heading"
-      data-prop={effectiveTitleProp}
     />
     {
       subtext && (
@@ -84,7 +66,6 @@ const subtextDataAttributes = effectiveSubtextProp
             "content-selector-tab-subtext",
             `align-${navigationPosition === "top" ? "center" : "start"}`,
           ]}
-          {...subtextDataAttributes}
         >
           {subtext}
         </span>
@@ -104,19 +85,9 @@ const subtextDataAttributes = effectiveSubtextProp
     aria-labelledby={tabLabelId}
     aria-hidden={checked ? "false" : "true"}
   >
-    <div
-      class="content-selector-panel-content flow"
-      {...arrayDataAttributes}
-    >
+    <div class="content-selector-panel-content flow">
       <slot>
-        {
-          contentSections && (
-            <RenderBlock
-              contentSections={contentSections}
-              useDefaultEditableBinding={!!effectiveChildrenProp}
-            />
-          )
-        }
+        {contentSections && <RenderBlock contentSections={contentSections} />}
       </slot>
     </div>
   </div>

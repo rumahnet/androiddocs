@@ -7,20 +7,12 @@ const {
   direction = "row",
   alignmentHorizontal = "start",
   buttonSections,
-  "data-children-prop": childrenDataProp,
-  useDefaultEditableBinding = false,
   spaceBefore = "default",
   class: className,
   label,
   _component,
   ...htmlAttributes
 } = Astro.props;
-
-const effectiveChildrenProp =
-  childrenDataProp ?? (useDefaultEditableBinding ? "buttonSections" : null);
-const arrayDataAttributes = effectiveChildrenProp
-  ? { "data-editable": "array", "data-prop": effectiveChildrenProp }
-  : {};
 
 if (!htmlAttributes.id && label) {
   htmlAttributes.id = slugifyLabel(label);
@@ -47,15 +39,11 @@ if (!_component && !hasButtonSections && !hasSlotContent) return;
   <div
     class:list={["button-group__items", direction === "column" ? "column" : "row", alignClass]}
     data-space-before={spaceBeforeAttr(spaceBefore)}
-    {...arrayDataAttributes}
   >
     <slot>
       {
         buttonSections && buttonSections.length > 0 && (
-          <Component
-            contentSections={buttonSections}
-            useDefaultEditableBinding={!!effectiveChildrenProp}
-          />
+          <Component contentSections={buttonSections} />
         )
       }
     </slot>

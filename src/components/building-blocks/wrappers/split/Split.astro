@@ -13,12 +13,9 @@ const {
   fixedWidth,
   minSplitWidth = 700,
   gap = "lg",
-  useDefaultEditableBinding = false,
   spaceBefore = "default",
   class: className,
   label,
-  "data-first-prop": customFirstDataProp,
-  "data-second-prop": customSecondDataProp,
   _component,
   ...htmlAttributes
 } = Astro.props;
@@ -27,29 +24,8 @@ if (!htmlAttributes.id && label) {
   htmlAttributes.id = slugifyLabel(label);
 }
 
-const effectiveFirstProp =
-  customFirstDataProp ?? (useDefaultEditableBinding ? "firstColumnContentSections" : null);
-const effectiveSecondProp =
-  customSecondDataProp ?? (useDefaultEditableBinding ? "secondColumnContentSections" : null);
-
 const firstSplitBlocks = reverse ? secondColumnContentSections : firstColumnContentSections;
 const secondSplitBlocks = reverse ? firstColumnContentSections : secondColumnContentSections;
-const firstPropName = reverse ? effectiveSecondProp : effectiveFirstProp;
-const secondPropName = reverse ? effectiveFirstProp : effectiveSecondProp;
-const firstSlotName = reverse ? "second" : "first";
-const secondSlotName = reverse ? "first" : "second";
-const firstPaneUsesSlot = Astro.slots.has(firstSlotName);
-const secondPaneUsesSlot = Astro.slots.has(secondSlotName);
-const firstPaneEditable = !!firstPropName && !firstPaneUsesSlot;
-const secondPaneEditable = !!secondPropName && !secondPaneUsesSlot;
-
-const arrayDataAttributesFirst = firstPropName
-  ? { "data-editable": "array", "data-prop": firstPropName }
-  : {};
-
-const arrayDataAttributesSecond = secondPropName
-  ? { "data-editable": "array", "data-prop": secondPropName }
-  : {};
 
 const getReversedDistributionMode = (mode: string) => {
   const reverseMap = {
@@ -92,54 +68,28 @@ const splitId = `${minSplitWidth}${reverseOrderOnMobile ? "-reverse" : ""}`;
     data-split-id={splitId}
     style={fixedWidth ? `--split-fixed-width: ${fixedWidth}px;` : ""}
   >
-    <div
-      class="pane first flow"
-      {...arrayDataAttributesFirst}
-    >
+    <div class="pane first flow">
       {
         reverse ? (
           <slot name="second">
-            {firstSplitBlocks && (
-              <Component
-                contentSections={firstSplitBlocks}
-                useDefaultEditableBinding={firstPaneEditable}
-              />
-            )}
+            {firstSplitBlocks && <Component contentSections={firstSplitBlocks} />}
           </slot>
         ) : (
           <slot name="first">
-            {firstSplitBlocks && (
-              <Component
-                contentSections={firstSplitBlocks}
-                useDefaultEditableBinding={firstPaneEditable}
-              />
-            )}
+            {firstSplitBlocks && <Component contentSections={firstSplitBlocks} />}
           </slot>
         )
       }
     </div>
-    <div
-      class="pane second flow"
-      {...arrayDataAttributesSecond}
-    >
+    <div class="pane second flow">
       {
         reverse ? (
           <slot name="first">
-            {secondSplitBlocks && (
-              <Component
-                contentSections={secondSplitBlocks}
-                useDefaultEditableBinding={secondPaneEditable}
-              />
-            )}
+            {secondSplitBlocks && <Component contentSections={secondSplitBlocks} />}
           </slot>
         ) : (
           <slot name="second">
-            {secondSplitBlocks && (
-              <Component
-                contentSections={secondSplitBlocks}
-                useDefaultEditableBinding={secondPaneEditable}
-              />
-            )}
+            {secondSplitBlocks && <Component contentSections={secondSplitBlocks} />}
           </slot>
         )
       }

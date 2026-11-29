@@ -1,15 +1,12 @@
 ---
 import CustomSection from "@builders/custom-section/CustomSection.astro";
 import Heading from "@core-elements/heading/Heading.astro";
-import Icon from "@core-elements/icon/Icon.astro";
 import SimpleText from "@core-elements/simple-text/SimpleText.astro";
 import Text from "@core-elements/text/Text.astro";
 
 type FeatureItem = {
   title?: string;
   description?: string;
-  iconName?: string;
-  iconColor?: string;
 };
 
 const {
@@ -19,8 +16,8 @@ const {
   subtext = "",
   alignmentHorizontal = "start",
   items = [],
-  columns = 3,
-  gap = "md",
+  columns = 2,
+  gap = "lg",
   rounded = false,
   sectionLabel,
   maxContentWidth = "2xl",
@@ -31,7 +28,6 @@ const {
   backgroundColor = "surface",
   background,
   class: className,
-  useDefaultEditableBinding = false,
   _component,
   ...htmlAttributes
 } = Astro.props;
@@ -48,26 +44,23 @@ const {
   backgroundColor={backgroundColor}
   background={background}
   rounded={rounded}
-  useDefaultEditableBinding={useDefaultEditableBinding}
   {...htmlAttributes}
 >
   <SimpleText
     alignmentHorizontal={alignmentHorizontal}
     class="eyebrow"
-    data-prop="eyebrow"
     text={eyebrow}
-    size="sm"
+    size="xs"
   />
   <Heading
     level={headingLevel}
-    size="xs"
+    size="lg"
     alignmentHorizontal={alignmentHorizontal}
-    data-prop="heading"
     text={heading}
   />
   <Text
     alignmentHorizontal={alignmentHorizontal}
-    data-prop="subtext"
+    class="feature-list-subtext"
     text={subtext}
   />
   {
@@ -76,38 +69,22 @@ const {
         class:list={["feature-list-frame", `gap-${gap}`]}
         style={`--feature-list-columns: ${columns}`}
       >
-        <ul
-          class="feature-list-grid"
-          data-editable="array"
-          data-prop="items"
-          data-direction="row"
-        >
+        <ol class="feature-list-grid">
           {items?.map((item: FeatureItem) => (
-            <li
-              class="feature-list-item"
-              data-editable="array-item"
-            >
-              <Icon
-                name={item.iconName}
-                color={item.iconColor}
-                size="sm"
-                class="feature-list-item-icon"
+            <li class="feature-list-item">
+              <span
+                class="feature-list-index"
+                aria-hidden="true"
               />
-              <span class="feature-list-item-title">{item.title}</span>
-              {item.description && (
-                <>
-                  <span
-                    class="feature-list-item-separator"
-                    aria-hidden="true"
-                  >
-                    {" — "}
-                  </span>
-                  <span class="feature-list-item-description">{item.description}</span>
-                </>
-              )}
+              <div class="feature-list-body">
+                <h3 class="feature-list-item-title">{item.title}</h3>
+                {item.description && (
+                  <p class="feature-list-item-description">{item.description}</p>
+                )}
+              </div>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     )
   }
@@ -116,12 +93,30 @@ const {
 <style is:global>
   @layer page-sections {
     .feature-list {
-      .feature-list-frame {
+      .eyebrow > .simple-text-content {
+        color: var(--color-text-faint);
+        font-family: var(--font-mono);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: var(--letter-spacing-wide);
+        text-transform: uppercase;
+      }
+
+      .eyebrow + .heading {
         --space-before: var(--space-before-tight);
+      }
+
+      .feature-list-subtext {
+        color: var(--color-text-muted);
+        max-width: var(--content-width-lg);
+      }
+
+      .feature-list-frame {
+        --space-before: var(--space-before-default);
         container-type: inline-size;
       }
 
       .feature-list-grid {
+        counter-reset: feature-index;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         list-style: none;
@@ -131,7 +126,7 @@ const {
         /* Exact track count: auto-fit would quietly add a column once the
            container is wide enough. */
         @container (width >= 640px) {
-          grid-template-columns: repeat(var(--feature-list-columns, 3), minmax(0, 1fr));
+          grid-template-columns: repeat(var(--feature-list-columns, 2), minmax(0, 1fr));
         }
 
         > * {
@@ -140,35 +135,54 @@ const {
       }
 
       .feature-list-frame.gap-sm .feature-list-grid {
-        gap: var(--spacing-sm) var(--spacing-lg);
+        gap: 0 var(--spacing-lg);
       }
 
       .feature-list-frame.gap-md .feature-list-grid {
-        gap: var(--spacing-md) var(--spacing-xl);
+        gap: 0 var(--spacing-xl);
       }
 
       .feature-list-frame.gap-lg .feature-list-grid {
-        gap: var(--spacing-lg) var(--spacing-2xl);
+        gap: 0 var(--spacing-2xl);
       }
 
       .feature-list-item {
-        font-size: var(--font-size-sm);
-        line-height: var(--line-height-normal);
+        align-items: baseline;
+        border-top: var(--border-width-sm) solid var(--color-border);
+        counter-increment: feature-index;
+        display: grid;
+        gap: var(--spacing-md);
+        grid-template-columns: 2.25rem minmax(0, 1fr);
         margin: 0;
+        padding-block: var(--spacing-lg);
       }
 
-      .feature-list-item-icon {
-        color: var(--color-text-muted);
-        margin-inline-end: var(--spacing-xs);
-        vertical-align: text-bottom;
-      }
-
-      .feature-list-item-title {
+      .feature-list-index::before {
+        color: var(--color-text-faint);
+        content: counter(feature-index, decimal-leading-zero);
+        font-family: var(--font-mono);
+        font-size: var(--font-size-xs);
+        font-variant-numeric: tabular-nums;
         font-weight: var(--font-weight-semibold);
       }
 
-      .feature-list-item-separator {
+      .feature-list-body {
+        min-width: 0;
+      }
+
+      .feature-list-item-title {
+        color: var(--color-text-strong);
+        font-size: var(--font-size-md);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-tight);
+        margin: 0;
+      }
+
+      .feature-list-item-description {
         color: var(--color-text-muted);
+        font-size: var(--font-size-sm);
+        line-height: var(--line-height-relaxed);
+        margin: var(--spacing-xs) 0 0;
       }
     }
   }

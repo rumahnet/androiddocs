@@ -17,10 +17,8 @@ const {
   backgroundColor,
   background,
   rounded = false,
-  useDefaultEditableBinding = false,
   class: className,
   _component,
-  "data-children-prop": childrenDataProp,
   ...htmlAttributes
 } = Astro.props;
 
@@ -45,14 +43,6 @@ const patternImageUrl =
 if (!htmlAttributes.id && label) {
   htmlAttributes.id = slugifyLabel(label);
 }
-
-const hasContentSections = contentSections !== undefined;
-const effectiveChildrenProp =
-  childrenDataProp ?? (useDefaultEditableBinding ? "contentSections" : null);
-const arrayDataAttributes =
-  effectiveChildrenProp && hasContentSections
-    ? { "data-editable": "array", "data-prop": effectiveChildrenProp }
-    : {};
 ---
 
 <section
@@ -129,17 +119,9 @@ const arrayDataAttributes =
         paddingVertical && `pad-y-${paddingVertical}`,
         maxContentWidth && `max-width-${maxContentWidth}`,
       ]}
-      {...arrayDataAttributes}
     >
       <slot>
-        {
-          contentSections && (
-            <Component
-              contentSections={contentSections}
-              useDefaultEditableBinding={!!effectiveChildrenProp}
-            />
-          )
-        }
+        {contentSections && <Component contentSections={contentSections} />}
       </slot>
     </div>
   </div>
@@ -389,22 +371,6 @@ const arrayDataAttributes =
         > .bg-inverse {
           background-color: var(--color-bg-inverse);
         }
-      }
-    }
-
-    /* CloudCannon draws its region outline inset on the section, where the
-       positioned background layers paint over it; this repaints it on top. */
-    .custom-section[data-editable] {
-      position: relative;
-
-      &::after {
-        content: "";
-        inset: 0;
-        outline: inherit;
-        outline-offset: inherit;
-        pointer-events: none;
-        position: absolute;
-        z-index: var(--layer-2);
       }
     }
 

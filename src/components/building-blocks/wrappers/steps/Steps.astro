@@ -12,8 +12,6 @@ const {
   label,
   spaceBefore = "default",
   class: className,
-  useDefaultEditableBinding = false,
-  "data-children-prop": childrenDataProp,
   _component,
   ...htmlAttributes
 } = Astro.props;
@@ -21,15 +19,6 @@ const {
 if (!htmlAttributes.id && label) {
   htmlAttributes.id = slugifyLabel(label);
 }
-
-const effectiveChildrenProp = childrenDataProp ?? (useDefaultEditableBinding ? "items" : null);
-const arrayDataAttributes = effectiveChildrenProp
-  ? {
-      "data-editable": "array",
-      "data-prop": effectiveChildrenProp,
-      "data-direction": orientation === "horizontal" ? "row" : "column",
-    }
-  : {};
 
 const hasItems = items?.length > 0;
 const hasSlotContent = Astro.slots.has("default");
@@ -44,16 +33,12 @@ if (!_component && !hasItems && !hasSlotContent) return;
   <ol
     data-space-before={spaceBeforeAttr(spaceBefore)}
     class:list={["steps-list", `orientation-${orientation}`]}
-    {...arrayDataAttributes}
   >
     <slot>
       {
         items?.map((item: ItemProps) => (
           <StepsItem
             imageAspectRatio={imageAspectRatio}
-            useDefaultEditableBinding={!!effectiveChildrenProp}
-            data-editable="array-item"
-            data-id="building-blocks/wrappers/steps/steps-item"
             {...item}
           />
         ))

@@ -6,7 +6,7 @@ import ButtonGroup from "@wrappers/button-group/ButtonGroup.astro";
 
 const {
   eyebrow = "",
-  eyebrowShowDot = false,
+  meta = "",
   heading = "",
   headingLevel = "h1",
   subtext = "",
@@ -21,7 +21,6 @@ const {
   backgroundColor = "base",
   background,
   class: className,
-  useDefaultEditableBinding = false,
   _component,
   ...htmlAttributes
 } = Astro.props;
@@ -37,50 +36,27 @@ const {
   lockColorScheme={lockColorScheme}
   backgroundColor={backgroundColor}
   background={background}
-  useDefaultEditableBinding={useDefaultEditableBinding}
   {...htmlAttributes}
 >
-  {
-    eyebrow && (
-      <p class:list={["hero-center-eyebrow", `align-${alignmentHorizontal}`]}>
-        <span class="hero-center-pill">
-          {eyebrowShowDot && (
-            <span
-              class="hero-center-dot"
-              aria-hidden="true"
-            />
-          )}
-          <span
-            data-editable="text"
-            data-prop="eyebrow"
-          >
-            {eyebrow}
-          </span>
-        </span>
-      </p>
-    )
-  }
+  {eyebrow && <p class:list={["hero-center-eyebrow", `align-${alignmentHorizontal}`]}>{eyebrow}</p>}
   <Heading
     level={headingLevel}
     size="2xl"
     alignmentHorizontal={alignmentHorizontal}
-    data-prop="heading"
-    data-type="block"
     text={heading}
   />
   <Text
     alignmentHorizontal={alignmentHorizontal}
     class="subtext"
     size="lg"
-    data-prop="subtext"
     text={subtext}
   />
   <ButtonGroup
     class="buttonSections"
     buttonSections={buttonSections}
     alignmentHorizontal={alignmentHorizontal}
-    data-children-prop="buttonSections"
   />
+  {meta && <p class:list={["hero-center-meta", `align-${alignmentHorizontal}`]}>{meta}</p>}
 </CustomSection>
 
 <style is:global>
@@ -96,44 +72,52 @@ const {
       /* Via `--space-before`, not a margin: the utils layer beats a raw
          `margin-top` here (`npm run test:flow-margins` catches it). */
       .hero-center-eyebrow + .heading {
-        --space-before: var(--space-before-default);
+        --space-before: var(--space-before-tight);
       }
 
       > .outer-content > .content > .subtext {
         --space-before: var(--space-before-default);
       }
 
+      > .outer-content > .content > .buttonSections {
+        --space-before: var(--space-before-default);
+      }
+
       .hero-center-eyebrow {
-        display: flex;
+        color: var(--color-text-faint);
+        font-family: var(--font-mono);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+        letter-spacing: var(--letter-spacing-wide);
         margin: 0;
+        text-transform: uppercase;
 
         &.align-center {
-          justify-content: center;
+          text-align: center;
         }
 
         &.align-start {
-          justify-content: flex-start;
+          text-align: start;
         }
       }
 
-      .hero-center-pill {
-        align-items: center;
-        background-color: var(--color-bg-surface);
-        border: var(--border-width-sm) solid var(--color-border);
-        border-radius: var(--radius-full);
-        color: var(--color-text-muted);
-        display: inline-flex;
-        font-size: var(--font-size-xs);
-        gap: var(--spacing-sm);
-        padding: var(--spacing-xs) var(--spacing-md);
-      }
+      .hero-center-meta {
+        --space-before: var(--space-before-default);
 
-      .hero-center-dot {
-        background-color: var(--color-accent);
-        border-radius: var(--radius-full);
-        flex: none;
-        height: 0.375rem;
-        width: 0.375rem;
+        border-top: var(--border-width-sm) solid var(--color-border);
+        color: var(--color-text-faint);
+        font-size: var(--font-size-xs);
+        margin: 0;
+        padding-top: var(--spacing-md);
+
+        &.align-center {
+          text-align: center;
+        }
+
+        &.align-start {
+          max-width: var(--content-width-lg);
+          text-align: start;
+        }
       }
     }
   }

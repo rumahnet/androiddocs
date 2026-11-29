@@ -10,16 +10,9 @@ const {
   alignmentHorizontal = "start",
   spaceBefore = "default",
   class: className,
-  "data-children-prop": childrenDataProp,
-  useDefaultEditableBinding = false,
   _component,
   ...htmlAttributes
 } = Astro.props;
-
-const effectiveChildrenProp = childrenDataProp ?? (useDefaultEditableBinding ? "items" : null);
-const arrayDataAttributes = effectiveChildrenProp
-  ? { "data-editable": "array", "data-prop": effectiveChildrenProp }
-  : {};
 const hasItems = items?.length > 0;
 const hasSlotContent = Astro.slots.has("default");
 
@@ -33,19 +26,9 @@ if (!_component && !hasItems && !hasSlotContent) return;
   <dl
     class:list={[`layout-${layout}`, `alignment-${alignmentHorizontal}`]}
     data-space-before={spaceBeforeAttr(spaceBefore)}
-    {...arrayDataAttributes}
   >
     <slot>
-      {
-        items?.map((item: ItemProps) => (
-          <DefinitionListItem
-            data-id="building-blocks/core-elements/definition-list/definition-list-item"
-            data-editable="array-item"
-            useDefaultEditableBinding={!!effectiveChildrenProp}
-            {...item}
-          />
-        ))
-      }
+      {items?.map((item: ItemProps) => <DefinitionListItem {...item} />)}
     </slot>
   </dl>
 </div>

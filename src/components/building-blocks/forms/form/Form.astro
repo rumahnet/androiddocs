@@ -13,15 +13,8 @@ const {
   spaceBefore = "default",
   class: className,
   _component,
-  useDefaultEditableBinding = false,
-  "data-children-prop": childrenDataProp,
   ...htmlAttributes
 } = Astro.props;
-
-const effectiveChildrenProp = childrenDataProp ?? (useDefaultEditableBinding ? "formBlocks" : null);
-const arrayDataAttributes = effectiveChildrenProp
-  ? { "data-editable": "array", "data-prop": effectiveChildrenProp }
-  : {};
 
 const hasFormBlocks = formBlocks?.length > 0;
 const hasSlotContent = Astro.slots.has("default");
@@ -57,17 +50,9 @@ const hasFileUpload = (formBlocks as FormBlock[])?.some((block) =>
   <div
     class="form-fields"
     data-space-before={spaceBeforeAttr(spaceBefore)}
-    {...arrayDataAttributes}
   >
     <slot>
-      {
-        formBlocks && (
-          <RenderBlock
-            contentSections={formBlocks}
-            useDefaultEditableBinding={!!effectiveChildrenProp}
-          />
-        )
-      }
+      {formBlocks && <RenderBlock contentSections={formBlocks} />}
     </slot>
   </div>
   {

@@ -4,7 +4,6 @@ import type { ContentBlock } from "../../types";
 
 export interface Props {
   contentSections: ContentBlock[];
-  useDefaultEditableBinding?: boolean;
 }
 
 type AstroComponent = (_props: Record<string, unknown>) => unknown;
@@ -20,7 +19,7 @@ Object.entries(componentImports).forEach(([path, loader]) => {
   loaders[componentName] = loader as ComponentLoader;
 });
 
-const { contentSections, useDefaultEditableBinding = true } = Astro.props;
+const { contentSections } = Astro.props;
 
 const resolved = await Promise.all(
   (contentSections ?? []).map(async (block) => {
@@ -48,16 +47,4 @@ const resolved = await Promise.all(
 );
 ---
 
-{
-  // Array-level editable attributes are owned by the caller's container element.
-  resolved.map(({ block, Component }) =>
-    Component ? (
-      <Component
-        data-editable={useDefaultEditableBinding ? "array-item" : undefined}
-        data-id={block._component}
-        {...block}
-        useDefaultEditableBinding={useDefaultEditableBinding}
-      />
-    ) : null
-  )
-}
+{resolved.map(({ block, Component }) => (Component ? <Component {...block} /> : null))}

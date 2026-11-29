@@ -233,8 +233,7 @@ if (!_component && !hasItems && !hasSlotContent) return;
       > .content-selector-shell.nav-top > .content-selector-items {
         display: grid;
         /* Explicit tracks, not `grid-auto-flow: column`: the panel's `1 / -1`
-             only resolves against explicit tracks. The trailing `1fr` keeps
-             CloudCannon's item outline spanning the panel, not just the tabs. */
+             only resolves against explicit tracks. */
         grid-template-columns: repeat(12, minmax(max-content, auto)) 1fr;
         grid-template-rows: auto auto;
         overflow-x: auto;

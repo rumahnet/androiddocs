@@ -2,19 +2,19 @@
   "homeLabel": "Beranda",
   "navGroups": [
     {
-      "name": "Getting started",
+      "name": "Panduan Dasar",
       "collapsed": false
     },
     {
-      "name": "Authoring",
+      "name": "Instalasi & Konfigurasi",
       "collapsed": false
     },
     {
-      "name": "Customizing",
+      "name": "Fitur Pemantauan",
       "collapsed": false
     },
     {
-      "name": "Reference",
+      "name": "Keamanan & Bantuan",
       "collapsed": true
     }
   ]

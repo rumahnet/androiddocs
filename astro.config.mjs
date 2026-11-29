@@ -1,5 +1,4 @@
 import sitemap from "@astrojs/sitemap";
-import editableRegions from "@cloudcannon/editable-regions/astro-integration";
 import { defineConfig } from "astro/config";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,7 +38,6 @@ export default defineConfig({
     },
   },
   integrations: [
-    editableRegions(),
     sitemap({
       filter: (page) => {
         if (page.endsWith("/404") || page.endsWith("/404.html")) {

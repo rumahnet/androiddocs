@@ -1,0 +1,723 @@
+---
+import Icon from "@core-elements/icon/Icon.astro";
+
+const { title = "Panduan", whatsappNumber = "6285111426625" } = Astro.props as {
+  title?: string;
+  whatsappNumber?: string;
+};
+
+const whatsappText = encodeURIComponent(
+  `Halo admin www.penyadap.com, saya ingin berlangganan akses panduan "${title}".`
+);
+const whatsappHref = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
+---
+
+<div
+  class="guide-protection"
+  data-guide-protection
+>
+  <div
+    class="guide-access-bar"
+    data-pagefind-ignore
+  >
+    <div class="guide-access-status">
+      <Icon
+        name="lock-open"
+        size="none"
+        class="guide-access-icon"
+      />
+      <span>Akses Member Aktif</span>
+    </div>
+    <div class="guide-access-actions">
+      <button
+        type="button"
+        class="guide-text-btn"
+        data-guide-change-toggle
+      >
+        Ubah PIN
+      </button>
+      <span
+        class="guide-action-sep"
+        aria-hidden="true"
+      >
+        ·
+      </span>
+      <button
+        type="button"
+        class="guide-text-btn"
+        data-guide-lock
+      >
+        Kunci Panduan
+      </button>
+    </div>
+  </div>
+
+  <div class="guide-content-wrap">
+    <div
+      class="guide-content-inner"
+      data-guide-content
+    >
+      <slot />
+    </div>
+    <div
+      class="guide-fade-overlay"
+      aria-hidden="true"
+    >
+    </div>
+  </div>
+
+  <section
+    class="guide-paywall"
+    aria-labelledby="guide-paywall-heading"
+    data-pagefind-ignore
+  >
+    <div class="guide-paywall-header">
+      <p class="guide-paywall-kicker">
+        <Icon
+          name="lock-closed"
+          size="none"
+          class="guide-paywall-icon"
+        />
+        <span>Akses Panduan Khusus Member</span>
+      </p>
+      <h2
+        id="guide-paywall-heading"
+        class="guide-paywall-title"
+      >
+        Lanjutkan membaca panduan lengkap bersama www.penyadap.com.
+      </h2>
+      <p class="guide-paywall-copy">
+        Anda sedang melihat pratinjau panduan. Dapatkan akses penuh ke seluruh tutorial instalasi
+        mSpy, pengaturan sinkronisasi Android &amp; iPhone, serta dukungan teknis langsung dengan
+        berlangganan resmi.
+      </p>
+    </div>
+
+    <div class="guide-paywall-cta">
+      <a
+        href={whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="guide-whatsapp-btn"
+      >
+        <span>Berlangganan via WhatsApp · {whatsappNumber}</span>
+        <Icon
+          name="arrow-right"
+          size="none"
+        />
+      </a>
+    </div>
+
+    <div
+      class="guide-divider"
+      role="separator"
+    >
+      <span>Sudah memiliki PIN 4 angka?</span>
+    </div>
+
+    <form
+      class="guide-pin-form"
+      data-guide-unlock-form
+      novalidate
+    >
+      <div class="guide-pin-field-header">
+        <span class="guide-pin-label">Masukkan PIN Akses (4 digit)</span>
+        <button
+          type="button"
+          class="guide-text-btn"
+          data-guide-toggle-pin
+          aria-pressed="false"
+        >
+          Tampilkan
+        </button>
+      </div>
+
+      <div class="guide-pin-controls">
+        <div
+          class="guide-pin-boxes"
+          role="group"
+          aria-label="PIN 4 digit"
+        >
+          <input
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="1"
+            autocomplete="one-time-code"
+            aria-label="Digit PIN pertama"
+            class="guide-pin-digit"
+            data-guide-pin-digit
+          />
+          <input
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="1"
+            autocomplete="off"
+            aria-label="Digit PIN kedua"
+            class="guide-pin-digit"
+            data-guide-pin-digit
+          />
+          <input
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="1"
+            autocomplete="off"
+            aria-label="Digit PIN ketiga"
+            class="guide-pin-digit"
+            data-guide-pin-digit
+          />
+          <input
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="1"
+            autocomplete="off"
+            aria-label="Digit PIN keempat"
+            class="guide-pin-digit"
+            data-guide-pin-digit
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="guide-unlock-btn"
+        >
+          Buka Panduan
+        </button>
+      </div>
+
+      <p
+        class="guide-feedback"
+        role="alert"
+        aria-live="polite"
+        data-guide-pin-feedback
+      >
+      </p>
+    </form>
+
+    <div class="guide-paywall-footer">
+      <button
+        type="button"
+        class="guide-text-btn"
+        data-guide-change-toggle
+      >
+        Ubah PIN akses
+      </button>
+    </div>
+  </section>
+
+  <section
+    class="guide-change-pin-panel"
+    aria-labelledby="guide-change-pin-heading"
+    data-guide-change-panel
+    data-pagefind-ignore
+    hidden
+  >
+    <div class="guide-change-pin-header">
+      <h3
+        id="guide-change-pin-heading"
+        class="guide-change-pin-title"
+      >
+        Ubah PIN Akses Panduan
+      </h3>
+      <p class="guide-change-pin-desc">
+        PIN terdiri dari 4 angka dan disimpan langsung di browser perangkat Anda.
+      </p>
+    </div>
+
+    <form
+      class="guide-change-pin-form"
+      data-guide-change-form
+      novalidate
+    >
+      <div class="guide-change-pin-grid">
+        <label class="guide-field">
+          <span>PIN Saat Ini</span>
+          <input
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            placeholder="••••"
+            autocomplete="off"
+            data-guide-current-pin
+            required
+          />
+        </label>
+
+        <label class="guide-field">
+          <span>PIN Baru (4 angka)</span>
+          <input
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            placeholder="••••"
+            autocomplete="new-password"
+            data-guide-new-pin
+            required
+          />
+        </label>
+
+        <label class="guide-field">
+          <span>Konfirmasi PIN Baru</span>
+          <input
+            type="password"
+            inputmode="numeric"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            placeholder="••••"
+            autocomplete="new-password"
+            data-guide-confirm-pin
+            required
+          />
+        </label>
+      </div>
+
+      <p
+        class="guide-feedback"
+        role="status"
+        aria-live="polite"
+        data-guide-change-feedback
+      >
+      </p>
+
+      <div class="guide-change-pin-actions">
+        <button
+          type="submit"
+          class="guide-unlock-btn"
+        >
+          Simpan PIN Baru
+        </button>
+        <button
+          type="button"
+          class="guide-secondary-btn"
+          data-guide-change-cancel
+        >
+          Tutup
+        </button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<script>
+  import { onPageLoad } from "@component-utils/onPageLoad";
+  import { setupAllGuideProtection } from "./setup";
+
+  onPageLoad(setupAllGuideProtection);
+</script>
+
+<style is:global>
+  @layer components {
+    .guide-protection {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .guide-access-bar {
+      align-items: center;
+      border-bottom: var(--border-width-sm) solid var(--color-border);
+      display: none;
+      flex-wrap: wrap;
+      font-size: var(--font-size-xs);
+      gap: var(--spacing-sm);
+      justify-content: space-between;
+      margin-bottom: var(--spacing-xl);
+      order: 1;
+      padding-bottom: var(--spacing-sm);
+    }
+
+    html[data-guide-unlocked="true"] .guide-access-bar {
+      display: flex;
+    }
+
+    html[data-guide-unlocked="true"] .guide-change-pin-panel {
+      margin-block: 0 var(--spacing-xl);
+      order: 2;
+    }
+
+    html[data-guide-unlocked="true"] .guide-content-wrap {
+      order: 3;
+    }
+
+    .guide-access-status {
+      align-items: center;
+      color: var(--color-success);
+      display: inline-flex;
+      font-family: var(--font-mono);
+      font-weight: var(--font-weight-semibold);
+      gap: var(--spacing-xs);
+      letter-spacing: var(--letter-spacing-wide);
+      text-transform: uppercase;
+    }
+
+    .guide-access-icon {
+      font-size: var(--font-size-sm);
+    }
+
+    .guide-access-actions {
+      align-items: center;
+      display: inline-flex;
+      gap: var(--spacing-sm);
+    }
+
+    .guide-action-sep {
+      color: var(--color-text-faint);
+    }
+
+    .guide-text-btn {
+      background: none;
+      border: 0;
+      color: var(--color-text-muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+
+      &:hover {
+        color: var(--color-text-strong);
+      }
+
+      &:focus-visible {
+        outline: var(--focus-ring-width) var(--focus-ring-style) var(--color-focus-ring);
+        outline-offset: var(--spacing-xs);
+      }
+    }
+
+    .guide-content-wrap {
+      position: relative;
+    }
+
+    html:not([data-guide-unlocked="true"]) .guide-content-inner {
+      max-height: 15rem;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .guide-fade-overlay {
+      background: linear-gradient(to bottom, transparent, var(--color-bg) 90%);
+      bottom: 0;
+      height: 8.5rem;
+      inset-inline: 0;
+      pointer-events: none;
+      position: absolute;
+      z-index: var(--layer-1);
+    }
+
+    html[data-guide-unlocked="true"] .guide-fade-overlay {
+      display: none;
+    }
+
+    .guide-paywall {
+      background-color: var(--color-bg-surface);
+      border: var(--border-width-sm) solid var(--color-border);
+      border-radius: var(--radius-lg);
+      margin-top: calc(-1 * var(--spacing-lg));
+      padding: var(--spacing-2xl) var(--spacing-xl);
+      position: relative;
+      z-index: var(--layer-2);
+    }
+
+    html[data-guide-unlocked="true"] .guide-paywall {
+      display: none;
+    }
+
+    .guide-paywall-header {
+      max-width: var(--content-width-md);
+    }
+
+    .guide-paywall-kicker {
+      align-items: center;
+      color: var(--color-text-faint);
+      display: inline-flex;
+      font-family: var(--font-mono);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      gap: var(--spacing-xs);
+      letter-spacing: var(--letter-spacing-wide);
+      margin: 0 0 var(--spacing-sm);
+      text-transform: uppercase;
+    }
+
+    .guide-paywall-icon {
+      font-size: var(--font-size-sm);
+    }
+
+    .guide-paywall-title {
+      color: var(--color-text-strong);
+      font-size: var(--font-size-heading-md);
+      letter-spacing: var(--letter-spacing-tight);
+      line-height: var(--line-height-heading-md);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    .guide-paywall-copy {
+      color: var(--color-text-muted);
+      font-size: var(--font-size-md);
+      line-height: var(--line-height-relaxed);
+      margin: var(--spacing-sm) 0 0;
+    }
+
+    .guide-paywall-cta {
+      margin-top: var(--spacing-lg);
+    }
+
+    .guide-whatsapp-btn {
+      align-items: center;
+      background-color: var(--color-bg-brand);
+      border: var(--border-width-sm) solid transparent;
+      border-radius: var(--radius-sm);
+      color: var(--color-text-on-brand);
+      display: inline-flex;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      gap: var(--spacing-sm);
+      padding: var(--spacing-sm) var(--spacing-lg);
+      text-decoration: none;
+      transition: background-color var(--animation-fast) var(--ease-out);
+
+      &:hover,
+      &:focus-visible {
+        background-color: var(--color-bg-brand-muted);
+        color: var(--color-text-on-brand);
+      }
+
+      &:focus-visible {
+        outline: var(--focus-ring-width) var(--focus-ring-style) var(--color-focus-ring);
+        outline-offset: var(--spacing-xs);
+      }
+    }
+
+    .guide-divider {
+      align-items: center;
+      color: var(--color-text-faint);
+      display: flex;
+      font-size: var(--font-size-xs);
+      gap: var(--spacing-md);
+      margin-block: var(--spacing-xl) var(--spacing-lg);
+
+      &::before,
+      &::after {
+        background-color: var(--color-border);
+        content: "";
+        flex: 1;
+        height: var(--border-width-sm);
+      }
+    }
+
+    .guide-pin-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .guide-pin-field-header {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+      max-width: 24rem;
+    }
+
+    .guide-pin-label {
+      color: var(--color-text-strong);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .guide-pin-controls {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+
+    .guide-pin-boxes {
+      display: flex;
+      gap: var(--spacing-sm);
+    }
+
+    .guide-pin-digit {
+      background-color: var(--color-bg);
+      border: var(--border-width-sm) solid var(--color-border-inputs);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-strong);
+      font-family: var(--font-mono);
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      height: 2.75rem;
+      padding: 0;
+      text-align: center;
+      transition: border-color var(--animation-fast) var(--ease-out);
+      width: 2.75rem;
+
+      &:focus {
+        border-color: var(--color-accent);
+        outline: var(--focus-ring-width) var(--focus-ring-style) var(--color-focus-ring);
+        outline-offset: 1px;
+      }
+    }
+
+    .guide-unlock-btn {
+      background-color: var(--color-bg);
+      border: var(--border-width-sm) solid var(--color-border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-strong);
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      height: 2.75rem;
+      padding-inline: var(--spacing-lg);
+      transition:
+        background-color var(--animation-fast) var(--ease-out),
+        border-color var(--animation-fast) var(--ease-out);
+
+      &:hover {
+        background-color: var(--color-bg-muted);
+        border-color: var(--color-text-muted);
+      }
+
+      &:focus-visible {
+        outline: var(--focus-ring-width) var(--focus-ring-style) var(--color-focus-ring);
+        outline-offset: var(--spacing-xs);
+      }
+    }
+
+    .guide-secondary-btn {
+      background: none;
+      border: var(--border-width-sm) solid var(--color-border);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-muted);
+      cursor: pointer;
+      font: inherit;
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      height: 2.75rem;
+      padding-inline: var(--spacing-lg);
+
+      &:hover {
+        border-color: var(--color-border-strong);
+        color: var(--color-text-strong);
+      }
+    }
+
+    .guide-feedback {
+      font-size: var(--font-size-sm);
+      margin: 0;
+      min-height: 1.25rem;
+
+      &[data-tone="error"] {
+        color: var(--color-danger);
+      }
+
+      &[data-tone="success"] {
+        color: var(--color-success);
+      }
+    }
+
+    .guide-paywall-footer {
+      border-top: var(--border-width-sm) solid var(--color-border);
+      margin-top: var(--spacing-md);
+      padding-top: var(--spacing-md);
+    }
+
+    .guide-change-pin-panel {
+      background-color: var(--color-bg-surface);
+      border: var(--border-width-sm) solid var(--color-border);
+      border-radius: var(--radius-md);
+      margin-block: var(--spacing-lg) var(--spacing-xl);
+      padding: var(--spacing-lg);
+    }
+
+    .guide-change-pin-panel[hidden] {
+      display: none;
+    }
+
+    .guide-change-pin-title {
+      color: var(--color-text-strong);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
+      margin: 0;
+    }
+
+    .guide-change-pin-desc {
+      color: var(--color-text-muted);
+      font-size: var(--font-size-sm);
+      margin: var(--spacing-xs) 0 0;
+    }
+
+    .guide-change-pin-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+      margin-top: var(--spacing-md);
+    }
+
+    .guide-change-pin-grid {
+      display: grid;
+      gap: var(--spacing-md);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .guide-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xs);
+
+      span {
+        color: var(--color-text-strong);
+        font-size: var(--font-size-xs);
+        font-weight: var(--font-weight-semibold);
+      }
+
+      input {
+        background-color: var(--color-bg);
+        border: var(--border-width-sm) solid var(--color-border-inputs);
+        border-radius: var(--radius-sm);
+        color: var(--color-text-strong);
+        font-family: var(--font-mono);
+        font-size: var(--font-size-md);
+        height: 2.5rem;
+        letter-spacing: var(--letter-spacing-wide);
+        padding-inline: var(--spacing-sm);
+        width: 100%;
+
+        &:focus {
+          border-color: var(--color-accent);
+          outline: var(--focus-ring-width) var(--focus-ring-style) var(--color-focus-ring);
+          outline-offset: 1px;
+        }
+      }
+    }
+
+    .guide-change-pin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-sm);
+    }
+
+    html:not([data-guide-unlocked="true"]) .doc-gated {
+      display: none;
+    }
+
+    @media (width < 640px) {
+      .guide-paywall {
+        padding: var(--spacing-xl) var(--spacing-md);
+      }
+
+      .guide-change-pin-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+</style>

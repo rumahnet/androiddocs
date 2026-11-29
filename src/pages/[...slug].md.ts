@@ -19,10 +19,31 @@ export const GET: APIRoute = ({ props, site }) => {
   const doc = props.doc as CollectionEntry<"docs">;
   const url = site ? new URL(docHref(doc.id), site).href : undefined;
 
+  const previewLines = (doc.body ?? "")
+    .split(/\r?\n/)
+    .filter((line) => !line.trim().startsWith("<") && !line.trim().startsWith("import "))
+    .slice(0, 6)
+    .join("\n")
+    .trim();
+
+  const gatedBody = [
+    previewLines,
+    "",
+    "---",
+    "",
+    "## Konten Panduan Terkunci (Khusus Member www.penyadap.com)",
+    "",
+    "Lanjutkan membaca panduan lengkap dengan berlangganan dan memasukkan PIN akses pada halaman web:",
+    url ? `- Buka halaman panduan: ${url}` : "",
+    "- Berlangganan via WhatsApp: https://wa.me/6285111426625",
+  ]
+    .filter(Boolean)
+    .join("\n");
+
   const markdown = docsMarkdown({
     title: doc.data.title,
     description: doc.data.description,
-    body: doc.body,
+    body: gatedBody,
     url,
   });
 

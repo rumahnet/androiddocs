@@ -7,37 +7,36 @@ import { getDocsNav } from "@utils/docsNav";
 const canonical = new URL("/404.html", Astro.site ?? seoData.url).href;
 const nav = await getDocsNav();
 
-// Hand-picked; a renamed page silently drops out of this list.
-const popular = ["/installation/", "/configuration/", "/config-api/", "/media-and-components/"];
+const popular = ["/introduction/", "/installation/", "/pemantauan-chat/", "/pelacakan-gps/"];
 const popularPages = nav.reading.filter((page) => popular.includes(page.href));
 ---
 
 <Docs
   nav={nav}
-  title="Page not found"
-  description="This URL does not exist on this site. Search the documentation or go back to the overview."
+  title="Halaman tidak ditemukan"
+  description="Alamat halaman tidak ditemukan di www.penyadap.com. Gunakan pencarian atau kembali ke beranda."
   canonical={canonical}
   noindex={true}
   wide={true}
 >
   <div class="not-found">
     <p class="not-found-code">404</p>
-    <h1>That page moved, or never existed.</h1>
+    <h1>Halaman tidak tersedia atau telah dipindahkan.</h1>
     <p class="not-found-lede">
-      Documentation URLs are permanent by policy — a renamed page gets a redirect. If you followed a
-      link here, search will find where it went.
+      Gunakan fitur pencarian untuk menemukan topik panduan mSpy yang Anda cari, atau kembali ke
+      halaman utama www.penyadap.com.
     </p>
     <div class="not-found-actions">
       <Button
-        text="Search the docs"
+        text="Cari Panduan"
         link="^search-modal"
         variant="primary"
         size="md"
       />
       <Button
-        text="Back to overview"
+        text="Kembali ke Beranda"
         link="/"
-        variant="secondary"
+        variant="tertiary"
         size="md"
       />
     </div>
@@ -45,7 +44,7 @@ const popularPages = nav.reading.filter((page) => popular.includes(page.href));
     {
       popularPages.length > 0 && (
         <div class="not-found-popular">
-          <p class="not-found-popular-label">Most-read pages</p>
+          <p class="not-found-popular-label">Panduan populer</p>
           <ul>
             {popularPages.map((page) => (
               <li>

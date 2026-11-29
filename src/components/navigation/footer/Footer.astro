@@ -1,8 +1,4 @@
 ---
-/**
- * `editableSource` is `@data[footer]` from the shell and absent in a page builder,
- * where bindings fall back to page frontmatter. Hardcoding either breaks the other.
- */
 import SocialLinks from "@core-elements/social-links/SocialLinks.astro";
 import type { SocialLink } from "../../../types";
 
@@ -12,14 +8,10 @@ const {
   links = [] as FooterLink[],
   socials = [] as SocialLink[],
   footerText = "",
-  editableSource = "",
-  useDefaultEditableBinding: _useDefaultEditableBinding = false,
   _component,
   class: className,
   ...htmlAttributes
 } = Astro.props;
-
-const prop = (path: string) => (editableSource ? `${editableSource}.${path}` : path);
 ---
 
 <footer
@@ -27,40 +19,16 @@ const prop = (path: string) => (editableSource ? `${editableSource}.${path}` : p
   {...htmlAttributes}
 >
   <div class="footer-inner">
-    {
-      footerText && (
-        <p
-          class="footer-text"
-          data-editable="text"
-          data-type="span"
-          data-prop={prop("footerText")}
-        >
-          {footerText}
-        </p>
-      )
-    }
+    {footerText && <p class="footer-text">{footerText}</p>}
 
     {
       links.length > 0 && (
         <nav
           class="footer-links"
           aria-label="Footer"
-          data-editable="array"
-          data-prop={prop("links")}
         >
           {(links as FooterLink[]).map((link) => (
-            <a
-              href={link.path}
-              data-editable="array-item"
-            >
-              <span
-                data-editable="text"
-                data-type="span"
-                data-prop="name"
-              >
-                {link.name}
-              </span>
-            </a>
+            <a href={link.path}>{link.name}</a>
           ))}
         </nav>
       )
@@ -74,8 +42,6 @@ const prop = (path: string) => (editableSource ? `${editableSource}.${path}` : p
           variant="ghost"
           size="sm"
           alignmentHorizontal="end"
-          useDefaultEditableBinding={false}
-          data-children-prop={prop("socials")}
         />
       )
     }

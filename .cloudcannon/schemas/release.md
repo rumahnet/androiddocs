@@ -1,6 +1,0 @@
----
-version: ''
-date:
-summary: ''
-changes: []
----

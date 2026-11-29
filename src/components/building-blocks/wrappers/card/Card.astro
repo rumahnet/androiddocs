@@ -20,17 +20,11 @@ const {
   backgroundColor,
   background,
   link,
-  // Only gates which inputs CloudCannon shows; rendering follows content presence.
-  showBeforeAfter: _showBeforeAfter = false,
   rounded = false,
   border = false,
   spaceBefore = "default",
   class: className,
-  useDefaultEditableBinding = false,
   _component,
-  "data-children-prop": childrenDataProp,
-  "data-children-prop-before": childrenDataPropBefore,
-  "data-children-prop-after": childrenDataPropAfter,
   ...htmlAttributes
 } = Astro.props;
 
@@ -54,24 +48,6 @@ const patternImageUrl =
 if (!htmlAttributes.id && label) {
   htmlAttributes.id = slugifyLabel(label);
 }
-
-const effectiveChildrenProp =
-  childrenDataProp ?? (useDefaultEditableBinding ? "contentSections" : null);
-const arrayDataAttributes = effectiveChildrenProp
-  ? { "data-editable": "array", "data-prop": effectiveChildrenProp }
-  : {};
-
-const effectiveBeforeProp =
-  childrenDataPropBefore ?? (useDefaultEditableBinding ? "beforeContentSections" : null);
-const arrayDataAttributesBefore = effectiveBeforeProp
-  ? { "data-editable": "array", "data-prop": effectiveBeforeProp }
-  : {};
-
-const effectiveAfterProp =
-  childrenDataPropAfter ?? (useDefaultEditableBinding ? "afterContentSections" : null);
-const arrayDataAttributesAfter = effectiveAfterProp
-  ? { "data-editable": "array", "data-prop": effectiveAfterProp }
-  : {};
 
 const isPopoverLink = link?.startsWith("^");
 const Tag = link ? (isPopoverLink ? "button" : "a") : "div";
@@ -154,17 +130,9 @@ const usesAfterContentSections = !hasAfterSlot && afterContentSections;
 
     {
       (usesBeforeContentSections || hasBeforeSlot) && (
-        <div
-          class="before-content flow"
-          {...arrayDataAttributesBefore}
-        >
+        <div class="before-content flow">
           <slot name="before">
-            {beforeContentSections && (
-              <Component
-                contentSections={beforeContentSections}
-                useDefaultEditableBinding={!!effectiveBeforeProp}
-              />
-            )}
+            {beforeContentSections && <Component contentSections={beforeContentSections} />}
           </slot>
         </div>
       )
@@ -180,34 +148,18 @@ const usesAfterContentSections = !hasAfterSlot && afterContentSections;
           paddingVertical && `pad-y-${paddingVertical}`,
           maxContentWidth && `max-width-${maxContentWidth}`,
         ]}
-        {...arrayDataAttributes}
       >
         <slot>
-          {
-            contentSections && (
-              <Component
-                contentSections={contentSections}
-                useDefaultEditableBinding={!!effectiveChildrenProp}
-              />
-            )
-          }
+          {contentSections && <Component contentSections={contentSections} />}
         </slot>
       </div>
     </div>
 
     {
       (usesAfterContentSections || hasAfterSlot) && (
-        <div
-          class="after-content flow"
-          {...arrayDataAttributesAfter}
-        >
+        <div class="after-content flow">
           <slot name="after">
-            {afterContentSections && (
-              <Component
-                contentSections={afterContentSections}
-                useDefaultEditableBinding={!!effectiveAfterProp}
-              />
-            )}
+            {afterContentSections && <Component contentSections={afterContentSections} />}
           </slot>
         </div>
       )

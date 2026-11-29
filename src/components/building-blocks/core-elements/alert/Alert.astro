@@ -11,24 +11,11 @@ const {
   iconName = "",
   spaceBefore = "default",
   class: className,
-  useDefaultEditableBinding = false,
-  "data-prop": customDataProp,
-  "data-prop-title": customDataPropTitle,
   _component,
   ...htmlAttributes
 } = Astro.props;
 
 const MarkdownText = renderMarkdown(text);
-
-const effectiveDataProp = customDataProp ?? (useDefaultEditableBinding ? "text" : null);
-const textDataAttributes = effectiveDataProp
-  ? { "data-editable": "text", "data-prop": effectiveDataProp }
-  : {};
-
-const effectiveTitleProp = customDataPropTitle ?? (useDefaultEditableBinding ? "title" : null);
-const titleDataAttributes = effectiveTitleProp
-  ? { "data-editable": "text", "data-prop": effectiveTitleProp }
-  : {};
 
 const hasText = isNonEmptyString(text);
 const hasSlotContent = Astro.slots.has("default");
@@ -55,20 +42,8 @@ if (!_component && !hasText && !hasSlotContent && !isNonEmptyString(title)) retu
       )
     }
     <div class="alert-body">
-      {
-        title && (
-          <p
-            class="alert-title"
-            {...titleDataAttributes}
-          >
-            {title}
-          </p>
-        )
-      }
-      <div
-        class="alert-text"
-        {...textDataAttributes}
-      >
+      {title && <p class="alert-title">{title}</p>}
+      <div class="alert-text">
         <slot>{hasText && <Fragment set:html={MarkdownText} />}</slot>
       </div>
     </div>
@@ -86,8 +61,8 @@ if (!_component && !hasText && !hasSlotContent && !isNonEmptyString(title)) retu
       --alert-bg: var(--color-bg-surface);
 
       background-color: var(--alert-bg);
+      border: var(--border-width-sm) solid var(--color-border);
       border-radius: var(--radius-md);
-      border-inline-start: var(--border-width-lg) solid var(--alert-accent);
       display: flex;
       gap: var(--spacing-md);
       padding: var(--spacing-md) var(--spacing-lg);
@@ -96,18 +71,26 @@ if (!_component && !hasText && !hasSlotContent && !isNonEmptyString(title)) retu
       &.variant-info {
         --alert-accent: var(--color-accent);
         --alert-bg: var(--color-accent-surface);
+
+        border-color: var(--color-accent-border);
       }
 
       &.variant-tip {
         --alert-accent: var(--color-success);
+
+        border-color: var(--color-success-border-subtle);
       }
 
       &.variant-warning {
         --alert-accent: var(--color-warning);
+
+        border-color: var(--color-warning-border-subtle);
       }
 
       &.variant-danger {
         --alert-accent: var(--color-danger);
+
+        border-color: var(--color-danger-border-subtle);
       }
     }
 

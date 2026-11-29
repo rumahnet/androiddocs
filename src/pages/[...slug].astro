@@ -2,6 +2,7 @@
 import Breadcrumbs from "@components/navigation/breadcrumbs/Breadcrumbs.astro";
 import CopyPage from "@components/navigation/copy-page/CopyPage.astro";
 import DocsPager from "@components/navigation/docs-pager/DocsPager.astro";
+import GuideProtection from "@components/navigation/guide-protection/GuideProtection.astro";
 import PageFeedback from "@components/navigation/page-feedback/PageFeedback.astro";
 import Toc from "@components/navigation/toc/Toc.astro";
 import MainComponent from "@components/utils/MainComponent.astro";
@@ -59,7 +60,6 @@ const { Content, headings } = await render(entry as CollectionEntry<"docs">);
 const tocHeadings = headings.filter(
   (heading) => (heading.depth === 2 || heading.depth === 3) && heading.slug !== "footnote-label"
 );
-// Hidden rather than gated: a build-time gate leaves the editor nothing to reveal.
 const hasToc = tocHeadings.length > 0;
 const showTableOfContents = Boolean(doc?.data.showTableOfContents) && hasToc;
 
@@ -69,14 +69,13 @@ const crumbs = findCrumbs(nav, href);
 
 const updatedDate = doc ? gitLastModified(doc.filePath) : null;
 const updated = updatedDate
-  ? updatedDate.toLocaleDateString("en-GB", {
+  ? updatedDate.toLocaleDateString("id-ID", {
       day: "2-digit",
       month: "short",
       year: "numeric",
     })
   : "";
 const editUrl = doc ? editPageUrl(doc.filePath) : "";
-// Opt-out: an entry parsed before the field existed must still get the control.
 const showCopyPage = Boolean(doc && doc.data.showCopyPage !== false && pageTools.copyPage.enabled);
 const showFeedback = Boolean(doc?.data.showFeedback && pageTools.feedback?.enabled);
 ---
@@ -94,6 +93,7 @@ const showFeedback = Boolean(doc?.data.showFeedback && pageTools.feedback?.enabl
     hasToc && (
       <Toc
         slot="toc"
+        class="doc-gated"
         headings={tocHeadings}
         data-toggle-hidden={showTableOfContents ? undefined : ""}
       />
@@ -103,23 +103,19 @@ const showFeedback = Boolean(doc?.data.showFeedback && pageTools.feedback?.enabl
   {
     doc ? (
       <article class="doc">
-        {/* Group and parent crumbs have no path to bind; `siteChrome` keeps them live. */}
         <Breadcrumbs
           class="doc-breadcrumbs"
-          currentProp="title"
           items={crumbs.length > 0 ? crumbs : [{ label: doc.data.title }]}
         />
         <div class="doc-heading">
           <h1
             class="doc-title"
             data-pagefind-meta="title"
-            data-editable="text"
-            data-type="span"
-            data-prop="title"
           >
             {doc.data.title}
           </h1>
           <CopyPage
+            class="doc-gated"
             label={pageTools.copyPage.label}
             markdownHref={markdownHref(href)}
             data-toggle-hidden={showCopyPage ? undefined : ""}
@@ -128,7 +124,7 @@ const showFeedback = Boolean(doc?.data.showFeedback && pageTools.feedback?.enabl
 
         {(updated || editUrl) && (
           <p class="doc-meta">
-            {updated && <span>Updated {updated}</span>}
+            {updated && <span>Diperbarui {updated}</span>}
             {updated && editUrl && (
               <span
                 class="doc-meta-separator"
@@ -137,7 +133,7 @@ const showFeedback = Boolean(doc?.data.showFeedback && pageTools.feedback?.enabl
                 ·
               </span>
             )}
-            {editUrl && <a href={editUrl}>{pageTools.editPageLabel || "Edit this page"}</a>}
+            {editUrl && <a href={editUrl}>{pageTools.editPageLabel || "Edit halaman"}</a>}
           </p>
         )}
 
@@ -146,27 +142,23 @@ const showFeedback = Boolean(doc?.data.showFeedback && pageTools.feedback?.enabl
             class="doc-lede"
             data-pagefind-meta="description"
             data-pagefind-weight="3"
-            data-editable="text"
-            data-type="span"
-            data-prop="description"
           >
             {doc.data.description}
           </p>
         )}
 
-        <div
-          class="prose"
-          data-editable="text"
-          data-prop="@content"
-        >
-          <Content components={mdxComponents} />
-        </div>
+        <GuideProtection title={doc.data.title}>
+          <div class="prose">
+            <Content components={mdxComponents} />
+          </div>
+        </GuideProtection>
 
         <div
           class="doc-footer"
           data-pagefind-ignore
         >
           <PageFeedback
+            class="doc-gated"
             prompt={pageTools.feedback.prompt}
             action={pageTools.feedback.action}
             inboxKey={pageTools.feedback.inboxKey}

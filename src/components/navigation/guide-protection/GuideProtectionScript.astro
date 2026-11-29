@@ -1,0 +1,27 @@
+<script is:inline>
+  (function () {
+    var PIN_KEY = "penyadap_guide_pin";
+    var UNLOCKED_KEY = "penyadap_guide_unlocked";
+
+    function syncGuideProtectionState() {
+      try {
+        var savedPin = localStorage.getItem(PIN_KEY);
+
+        if (!savedPin || !/^\d{4}$/.test(savedPin)) {
+          localStorage.setItem(PIN_KEY, "3232");
+        }
+
+        if (localStorage.getItem(UNLOCKED_KEY) === "true") {
+          document.documentElement.setAttribute("data-guide-unlocked", "true");
+        } else {
+          document.documentElement.removeAttribute("data-guide-unlocked");
+        }
+      } catch {
+        document.documentElement.removeAttribute("data-guide-unlocked");
+      }
+    }
+
+    syncGuideProtectionState();
+    document.addEventListener("astro:after-swap", syncGuideProtectionState);
+  })();
+</script>

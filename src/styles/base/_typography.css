@@ -139,8 +139,6 @@
     color: var(--color-text-muted);
   }
 
-  /* `public/cloudcannon/editor-styles.css` must declare the same selector or the
-     Styles dropdown option disappears. */
   .highlight {
     color: var(--color-accent);
   }

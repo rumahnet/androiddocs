@@ -12,10 +12,6 @@ const {
   aspectRatio = "landscape",
   class: className,
   _component,
-  useDefaultEditableBinding = false,
-  "data-children-prop": childrenDataProp,
-  "data-prop-src": imageSrcDataProp,
-  "data-prop-alt": imageAltDataProp,
   ...htmlAttributes
 } = Astro.props;
 
@@ -27,15 +23,6 @@ const headingLabel = typeof headingText === "string" ? headingText : "";
 const hasLink = isNonEmptyString(link);
 const linkLabel = isNonEmptyString(headingLabel) ? headingLabel : "View";
 const coverAlt = imageAlt || headingLabel;
-
-const effectiveChildrenProp =
-  childrenDataProp ?? (useDefaultEditableBinding ? "contentSections" : null);
-const arrayDataAttributes = effectiveChildrenProp
-  ? { "data-editable": "array", "data-prop": effectiveChildrenProp }
-  : {};
-const imageEditable = useDefaultEditableBinding || effectiveChildrenProp;
-const imageSrcProp = imageSrcDataProp ?? (imageEditable ? "image" : undefined);
-const imageAltProp = imageAltDataProp ?? (imageEditable ? "imageAlt" : undefined);
 ---
 
 <article
@@ -52,24 +39,12 @@ const imageAltProp = imageAltDataProp ?? (imageEditable ? "imageAlt" : undefined
         sizes="(max-width: 640px) 100vw, 400px"
         widths={[320, 400, 640, 800]}
         width={800}
-        data-prop-src={imageSrcProp}
-        data-prop-alt={imageAltProp}
       />
     )
   }
-  <div
-    class="card-grid-body flow"
-    {...arrayDataAttributes}
-  >
+  <div class="card-grid-body flow">
     <slot>
-      {
-        blocks.length > 0 && (
-          <RenderBlock
-            contentSections={blocks}
-            useDefaultEditableBinding={!!effectiveChildrenProp}
-          />
-        )
-      }
+      {blocks.length > 0 && <RenderBlock contentSections={blocks} />}
     </slot>
   </div>
   {

@@ -9,8 +9,6 @@ const {
   alignmentHorizontal = "start",
   spaceBefore = "default",
   class: className,
-  useDefaultEditableBinding = false,
-  "data-prop": customDataProp,
   _component,
   ...htmlAttributes
 } = Astro.props;
@@ -18,11 +16,6 @@ const {
 let MarkdownText = renderMarkdownInline(text);
 
 MarkdownText = MarkdownText.replace(/\n/g, "<br />");
-
-const effectiveDataProp = customDataProp ?? (useDefaultEditableBinding ? "text" : null);
-const textDataAttributes = effectiveDataProp
-  ? { "data-editable": "text", "data-prop": effectiveDataProp }
-  : {};
 
 const hasText = isNonEmptyString(text);
 const hasSlotContent = Astro.slots.has("default");
@@ -38,10 +31,7 @@ if (!_component && !hasText && !hasSlotContent) return;
     class:list={["simple-text-content", size && `size-${size}`, `align-${alignmentHorizontal}`]}
     data-space-before={spaceBeforeAttr(spaceBefore)}
   >
-    <span
-      class="simple-text-inner"
-      {...textDataAttributes}
-    >
+    <span class="simple-text-inner">
       <slot>
         {text && <Fragment set:html={MarkdownText} />}
       </slot>

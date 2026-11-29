@@ -15,9 +15,6 @@ const {
   iconPosition = "before",
   spaceBefore = "default",
   class: className,
-  useDefaultEditableBinding = false,
-  "data-prop": customDataProp,
-  "data-type": dataType,
   _component,
   ...htmlAttributes
 } = Astro.props;
@@ -36,8 +33,6 @@ function plainTextFromHtml(html: string): string {
     .trim();
 }
 
-// CloudCannon's editable-regions re-render has no Astro.locals — use a
-// one-shot Set so this heading still gets an id, without sharing de-dupe.
 const usedHeadingIds: Set<string> = Astro.locals
   ? (Astro.locals.headingIds ??= new Set())
   : new Set();
@@ -70,11 +65,6 @@ if (htmlAttributes.id) {
     htmlAttributes.id = id;
   }
 }
-
-const effectiveDataProp = customDataProp ?? (useDefaultEditableBinding ? "text" : null);
-const textDataAttributes = effectiveDataProp
-  ? { "data-editable": "text", "data-prop": effectiveDataProp, "data-type": dataType }
-  : {};
 
 let MarkdownText = renderMarkdownInline(text);
 
@@ -111,10 +101,7 @@ if (!_component && !hasText && !hasSlotContent) return;
         />
       )
     }
-    <span
-      class="heading-text"
-      {...textDataAttributes}
-    >
+    <span class="heading-text">
       {
         hasSlotContent ? (
           <Fragment set:html={slotHtml} />
@@ -144,17 +131,12 @@ if (!_component && !hasText && !hasSlotContent) return;
       --space-before: var(--space-before-loose);
 
       margin-block: 0;
+      text-wrap: balance;
 
       /* Tracking is re-stated with every size: the `<h*>`'s `em` value inherits as
          absolute px, so a smaller inner size would keep the big tracking. */
       > .heading-inner {
         display: block;
-
-        /* Editor-only: a `block` text region wraps the value in a `<p>`, which
-           leaves an inline span with no box and no editor outline. */
-        .heading-text[data-type="block"] {
-          display: block;
-        }
 
         .heading-text p {
           color: inherit;

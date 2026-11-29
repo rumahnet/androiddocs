@@ -1,17 +1,16 @@
 ---
-_schema: default
 title: Beranda — Layanan Pemantauan mSpy
 description: >-
   Solusi pemantauan perangkat Android dan iOS dengan layanan mSpy dari www.penyadap.com: daftar fitur lengkap, cara kerja layanan, dan tanya jawab (FAQ).
 pageSections:
   - _component: page-sections/heroes/hero-center
     sectionLabel: Hero
-    eyebrow: www.penyadap.com
-    eyebrowShowDot: true
-    heading: Solusi Pemantauan Perangkat <span class="highlight">mSpy</span> Terlengkap.
+    eyebrow: www.penyadap.com · Layanan Pemantauan mSpy
+    heading: Pantau Aktivitas Perangkat Android & iPhone dalam Satu Dashboard.
     headingLevel: h1
     subtext: >-
-      Pantau aktivitas digital, lokasi GPS real-time, pesan instan, riwayat panggilan, dan penggunaan aplikasi secara aman melalui satu dashboard terpusat bersama www.penyadap.com.
+      Akses riwayat pesan instan, lokasi GPS real-time, daftar panggilan, hingga aktivitas browser secara terpusat untuk pengawasan keluarga dan pengelolaan perangkat resmi bersama www.penyadap.com.
+    meta: Kompatibel dengan Android 5.0+ & iOS · Sinkronisasi cloud 24/7 · Bantuan aktivasi WhatsApp 6285111426625
     alignmentHorizontal: start
     buttonSections:
       - _component: building-blocks/core-elements/button
@@ -24,17 +23,17 @@ pageSections:
         variant: primary
         size: md
       - _component: building-blocks/core-elements/button
-        text: Lihat Daftar Fitur
+        text: Buka Panduan Member
         hideText: false
-        link: /#daftar-fitur
+        link: /introduction/
         iconName: ''
         iconColor: default
         iconPosition: before
-        variant: secondary
+        variant: tertiary
         size: md
     maxContentWidth: 2xl
-    paddingHorizontal: none
-    paddingVertical: lg
+    paddingHorizontal: lg
+    paddingVertical: 3xl
     colorScheme: inherit
     lockColorScheme: false
     backgroundColor: base
@@ -47,48 +46,28 @@ pageSections:
     subtext: Kemampuan pemantauan menyeluruh untuk perangkat Android dan iOS yang langsung tersinkronisasi ke panel kontrol Anda.
     alignmentHorizontal: start
     items:
-      - title: Pelacakan Lokasi GPS
-        description: pantau posisi perangkat secara real-time beserta riwayat rute perjalanan
-        iconName: map-pin
-        iconColor: cyan
+      - title: Pelacakan Lokasi GPS & Geofencing
+        description: Pantau posisi perangkat secara real-time beserta riwayat rute perjalanan dan notifikasi keluar-masuk area tertentu.
       - title: Pemantauan Chat & Media Sosial
-        description: lihat percakapan WhatsApp, Telegram, Instagram, Facebook Messenger, dan LINE
-        iconName: chat-bubble-left-right
-        iconColor: green
+        description: Tinjau riwayat percakapan WhatsApp, Telegram, Instagram, Facebook Messenger, dan LINE dari satu halaman.
       - title: Riwayat Panggilan & Kontak
-        description: periksa daftar panggilan masuk, keluar, durasi, serta buku telepon
-        iconName: phone
-        iconColor: blue
+        description: Periksa daftar panggilan masuk, keluar, durasi percakapan, waktu panggilan, serta buku telepon tersimpan.
       - title: Aktivitas Browser & Bookmark
-        description: tinjau situs web yang dikunjungi serta riwayat pencarian internet
-        iconName: globe-alt
-        iconColor: purple
+        description: Lihat situs web yang dikunjungi, riwayat pencarian internet, serta halaman yang ditandai pengguna perangkat.
       - title: Akses Galeri Foto & Video
-        description: lihat file foto dan video yang tersimpan maupun diterima di perangkat
-        iconName: camera
-        iconColor: orange
+        description: Tinjau file gambar dan rekaman video yang tersimpan maupun diterima melalui aplikasi pesan di perangkat.
       - title: Keylogger & Peringatan Kata Kunci
-        description: catat setiap ketikan tombol dan terima notifikasi untuk kata kunci tertentu
-        iconName: key
-        iconColor: yellow
-      - title: Geofencing (Zona Aman)
-        description: tentukan batas area virtual dan dapatkan alert saat perangkat keluar atau masuk
-        iconName: shield-check
-        iconColor: green
-      - title: Pemblokiran Aplikasi & Situs
-        description: batasi akses aplikasi atau website yang tidak sesuai dari jarak jauh
-        iconName: bell-alert
-        iconColor: red
-      - title: Mode Latar Belakang
-        description: beroperasi ringan di sistem tanpa mengganggu kinerja perangkat target
-        iconName: eye-slash
-        iconColor: default
-    columns: 3
-    gap: md
-    rounded: true
+        description: Catat setiap ketikan tombol dan terima pemberitahuan otomatis ketika kata kunci sensitif terdeteksi.
+      - title: Kontrol Aplikasi & Pemblokiran Situs
+        description: Batasi akses ke aplikasi tertentu atau blokir situs web yang tidak sesuai langsung dari panel kontrol.
+      - title: Berjalan Halus di Latar Belakang
+        description: Dirancang ringan pada sistem operasi agar proses sinkronisasi data tidak membebani baterai maupun performa perangkat.
+    columns: 2
+    gap: lg
+    rounded: false
     maxContentWidth: 2xl
     paddingHorizontal: lg
-    paddingVertical: lg
+    paddingVertical: 3xl
     colorScheme: inherit
     lockColorScheme: false
     backgroundColor: surface
@@ -97,18 +76,18 @@ pageSections:
     label: Penjelasan Layanan mSpy
     contentSections:
       - _component: building-blocks/core-elements/simple-text
-        text: Penjelasan Layanan mSpy
-        size: sm
+        text: PENJELASAN LAYANAN MSPY
+        size: xs
         alignmentHorizontal: start
       - _component: building-blocks/core-elements/heading
-        text: Mengenal Layanan mSpy di www.penyadap.com
+        text: Mengenal Cara Kerja mSpy di www.penyadap.com
         level: h2
         size: lg
         alignmentHorizontal: start
         spaceBefore: tight
       - _component: building-blocks/core-elements/text
         text: >-
-          **mSpy** adalah perangkat lunak kontrol orang tua (*parental control*) dan pemantauan perangkat seluler berbasis cloud yang dirancang untuk membantu keluarga serta pengelola perangkat menjaga keamanan digital. Melalui **www.penyadap.com**, Anda mendapatkan informasi lengkap mengenai fitur, kompatibilitas perangkat, hingga pendampingan aktivasi agar dashboard pemantauan berjalan optimal.
+          **mSpy** adalah perangkat lunak kontrol orang tua (*parental control*) dan pemantauan perangkat seluler berbasis cloud yang dirancang untuk membantu keluarga serta pengelola perangkat menjaga keamanan digital. Melalui **www.penyadap.com**, Anda mendapatkan penjelasan fitur yang jelas, panduan pemasangan terstruktur, serta pendampingan konsultasi langsung.
         size: md
         alignmentHorizontal: start
         spaceBefore: tight
@@ -116,95 +95,80 @@ pageSections:
         label: Penjelasan dan Cara Kerja mSpy
         distributionMode: half
         minSplitWidth: 700
-        alignmentVertical: stretch
+        alignmentVertical: top
         gap: lg
         reverse: false
         reverseOrderOnMobile: false
+        spaceBefore: loose
         firstColumnContentSections:
-          - _component: building-blocks/wrappers/card
-            label: Cara Kerja Layanan
-            paddingHorizontal: md
-            paddingVertical: md
-            colorScheme: inherit
-            backgroundColor: surface
-            rounded: true
-            border: true
-            contentSections:
-              - _component: building-blocks/core-elements/heading
-                text: Cara Kerja Layanan mSpy
-                level: h3
-                size: sm
-                alignmentHorizontal: start
-              - _component: building-blocks/wrappers/steps
-                label: Langkah Aktivasi mSpy
-                orientation: vertical
-                imageAspectRatio: landscape
-                items:
-                  - image: ''
-                    imageAlt: ''
-                    contentSections:
-                      - _component: building-blocks/core-elements/heading
-                        text: Pilih Paket & Registrasi Akun
-                        level: h4
-                        size: xs
-                      - _component: building-blocks/core-elements/simple-text
-                        text: Tentukan paket berlangganan mSpy yang sesuai kebutuhan perangkat Android atau iOS melalui panduan www.penyadap.com.
-                        size: sm
-                  - image: ''
-                    imageAlt: ''
-                    contentSections:
-                      - _component: building-blocks/core-elements/heading
-                        text: Konfigurasi pada Perangkat
-                        level: h4
-                        size: xs
-                      - _component: building-blocks/core-elements/simple-text
-                        text: Pasang aplikasi ringan di perangkat Android atau hubungkan sinkronisasi iCloud untuk iPhone dalam hitungan menit.
-                        size: sm
-                  - image: ''
-                    imageAlt: ''
-                    contentSections:
-                      - _component: building-blocks/core-elements/heading
-                        text: Pantau Melalui Control Panel
-                        level: h4
-                        size: xs
-                      - _component: building-blocks/core-elements/simple-text
-                        text: Masuk ke dashboard web mSpy kapan saja untuk melihat laporan aktivitas, lokasi GPS, dan notifikasi kata kunci.
-                        size: sm
+          - _component: building-blocks/core-elements/heading
+            text: Alur Pengaktifan Layanan
+            level: h3
+            size: sm
+            alignmentHorizontal: start
+            spaceBefore: none
+          - _component: building-blocks/wrappers/steps
+            label: Langkah Aktivasi mSpy
+            orientation: vertical
+            imageAspectRatio: landscape
+            items:
+              - image: ''
+                imageAlt: ''
+                contentSections:
+                  - _component: building-blocks/core-elements/heading
+                    text: Konsultasi & Aktivasi Paket
+                    level: h4
+                    size: xs
+                  - _component: building-blocks/core-elements/simple-text
+                    text: Pilih paket mSpy sesuai tipe perangkat Android atau iOS melalui admin www.penyadap.com (WhatsApp 6285111426625).
+                    size: sm
+              - image: ''
+                imageAlt: ''
+                contentSections:
+                  - _component: building-blocks/core-elements/heading
+                    text: Konfigurasi pada Perangkat
+                    level: h4
+                    size: xs
+                  - _component: building-blocks/core-elements/simple-text
+                    text: Ikuti panduan instalasi singkat di perangkat Android atau hubungkan sinkronisasi iCloud untuk perangkat iPhone.
+                    size: sm
+              - image: ''
+                imageAlt: ''
+                contentSections:
+                  - _component: building-blocks/core-elements/heading
+                    text: Pantau Melalui Control Panel
+                    level: h4
+                    size: xs
+                  - _component: building-blocks/core-elements/simple-text
+                    text: Masuk ke dashboard web pribadi Anda kapan saja untuk meninjau laporan aktivitas, lokasi GPS, dan notifikasi kata kunci.
+                    size: sm
         secondColumnContentSections:
-          - _component: building-blocks/wrappers/card
-            label: Spesifikasi & Kompatibilitas
-            paddingHorizontal: md
-            paddingVertical: md
-            colorScheme: inherit
-            backgroundColor: surface
-            rounded: true
-            border: true
-            contentSections:
-              - _component: building-blocks/core-elements/heading
-                text: Kompatibilitas & Dukungan Layanan
-                level: h3
-                size: sm
-                alignmentHorizontal: start
-              - _component: building-blocks/core-elements/definition-list
-                layout: stacked
-                alignmentHorizontal: start
-                items:
-                  - title: Perangkat Android
-                    text: Mendukung Android 5.0 ke atas dengan instalasi cepat. Sebagian besar fitur utama berjalan tanpa memerlukan akses root.
-                  - title: Perangkat iPhone / iPad
-                    text: Mendukung pemantauan berbasis sinkronisasi iCloud maupun koneksi USB lokal tanpa proses jailbreak.
-                  - title: Dashboard Berbasis Cloud
-                    text: Data tersimpan aman dan dapat diakses 24/7 dari browser desktop, tablet, maupun ponsel Anda.
-                  - title: Dukungan www.penyadap.com
-                    text: Tersedia panduan penggunaan serta konsultasi teknis untuk memastikan proses pengaturan berjalan lancar.
-              - _component: building-blocks/core-elements/alert
-                variant: info
-                title: Ketentuan Penggunaan yang Sah
-                text: Layanan mSpy ditujukan untuk pengawasan orang tua terhadap anak di bawah umur, pemantauan perangkat milik pribadi, atau perangkat perusahaan dengan persetujuan pengguna.
-                iconName: shield-check
+          - _component: building-blocks/core-elements/heading
+            text: Kompatibilitas & Dukungan Layanan
+            level: h3
+            size: sm
+            alignmentHorizontal: start
+            spaceBefore: none
+          - _component: building-blocks/core-elements/definition-list
+            layout: stacked
+            alignmentHorizontal: start
+            items:
+              - title: Perangkat Android (5.0+)
+                text: Mendukung pemasangan langsung tanpa memerlukan akses root untuk fitur pelacakan lokasi, panggilan, dan chat populer.
+              - title: Perangkat iPhone & iPad (iOS)
+                text: Mendukung sinkronisasi berbasis cadangan iCloud maupun koneksi lokal tanpa proses jailbreak.
+              - title: Panel Kontrol Cloud 24/7
+                text: Data terenkripsi dapat dibuka dari browser desktop maupun ponsel tanpa perlu memasang aplikasi tambahan di perangkat pemantau.
+              - title: Panduan & Bantuan WhatsApp
+                text: Pelanggan aktif mendapatkan akses penuh ke seluruh halaman Panduan serta dukungan teknis melalui WhatsApp 6285111426625.
+          - _component: building-blocks/core-elements/alert
+            variant: info
+            title: Ketentuan Penggunaan yang Sah
+            text: Layanan mSpy ditujukan untuk pengawasan orang tua terhadap anak di bawah umur, pemantauan perangkat pribadi, atau perangkat perusahaan dengan persetujuan pengguna.
+            iconName: shield-check
     maxContentWidth: 2xl
-    paddingHorizontal: none
-    paddingVertical: lg
+    paddingHorizontal: lg
+    paddingVertical: 3xl
     colorScheme: inherit
     lockColorScheme: false
     backgroundColor: base
@@ -214,35 +178,36 @@ pageSections:
     sectionLabel: FAQ
     heading: Pertanyaan yang Sering Diajukan (FAQ)
     headingLevel: h2
+    alignmentHorizontal: start
     items:
       - title: Apa itu layanan mSpy di www.penyadap.com?
         contentSections:
           - _component: building-blocks/core-elements/text
-            text: mSpy adalah aplikasi pemantauan perangkat dan kontrol orang tua (*parental control*) untuk Android dan iOS. Melalui **www.penyadap.com**, Anda dapat mempelajari fitur lengkap, cara kerja, serta panduan penggunaan layanan mSpy secara jelas dan terstruktur.
+            text: mSpy adalah aplikasi pemantauan perangkat dan kontrol orang tua (*parental control*) untuk Android dan iOS. Melalui **www.penyadap.com**, Anda memperoleh panduan teknis berbahasa Indonesia, akses member, serta bantuan konsultasi langsung via WhatsApp **6285111426625**.
             size: md
       - title: Apakah mSpy mendukung perangkat Android dan iPhone (iOS)?
         contentSections:
           - _component: building-blocks/core-elements/text
-            text: Ya. mSpy mendukung ponsel dan tablet berbasis Android (versi 5.0 ke atas) serta perangkat iOS (iPhone dan iPad) melalui metode sinkronisasi iCloud maupun instalasi tanpa jailbreak.
+            text: Ya. mSpy kompatibel dengan ponsel dan tablet Android (versi 5.0 ke atas) serta perangkat iOS (iPhone dan iPad) melalui metode sinkronisasi iCloud maupun pengaturan lokal tanpa jailbreak.
             size: md
       - title: Apakah ponsel target harus di-root atau di-jailbreak?
         contentSections:
           - _component: building-blocks/core-elements/text
-            text: Tidak wajib. Fitur utama seperti pelacakan GPS, riwayat panggilan, kontak, aktivitas browser, serta pemantauan berbagai aplikasi chat dapat digunakan tanpa root pada Android maupun tanpa jailbreak pada iOS.
+            text: Tidak wajib. Sebagian besar fitur inti seperti pelacakan GPS, riwayat panggilan, kontak, aktivitas browser, dan pemantauan aplikasi pesan berjalan normal tanpa root maupun jailbreak.
             size: md
-      - title: Apakah aplikasi mSpy terlihat di layar ponsel?
+      - title: Apakah aplikasi mSpy terlihat di layar ponsel target?
         contentSections:
           - _component: building-blocks/core-elements/text
-            text: Pada perangkat Android, ikon aplikasi dapat disembunyikan selama proses pengaturan awal sehingga mSpy berjalan di latar belakang tanpa mengganggu aktivitas pengguna perangkat.
+            text: Pada perangkat Android, ikon aplikasi dapat disembunyikan saat proses konfigurasi selesai sehingga proses sinkronisasi berjalan senyap di latar belakang.
             size: md
-      - title: Bagaimana cara mengakses hasil pemantauan mSpy?
+      - title: Bagaimana cara berlangganan dan membuka seluruh Panduan?
         contentSections:
           - _component: building-blocks/core-elements/text
-            text: Seluruh laporan aktivitas dikirim ke Control Panel berbasis web yang dapat Anda buka kapan saja melalui browser di laptop maupun smartphone menggunakan akun pribadi Anda.
+            text: Untuk berlangganan layanan dan mendapatkan PIN akses panduan member, hubungi kami langsung melalui WhatsApp **6285111426625**. Setelah mendapatkan PIN 4 digit, Anda dapat membukanya langsung di halaman Panduan mana saja.
             size: md
     maxContentWidth: 2xl
     paddingHorizontal: lg
-    paddingVertical: xl
+    paddingVertical: 3xl
     colorScheme: inherit
     lockColorScheme: false
     backgroundColor: surface

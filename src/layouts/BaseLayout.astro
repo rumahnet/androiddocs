@@ -6,7 +6,6 @@ import StructuredData from "@components/utils/StructuredData.astro";
 import seoData from "@data/seo.json";
 import "@styles/style.css";
 import SiteFonts from "@layouts/SiteFonts.astro";
-import ThemeSelector from "@components/navigation/theme-selector/ThemeSelector.astro";
 import themeData from "@data/theme.json";
 import { themeStyleAttribute } from "@utils/themeTokens.mjs";
 
@@ -35,7 +34,7 @@ const themeStyle = themeStyleAttribute(themeData.theme);
 
 <!doctype html>
 <html
-  lang="en"
+  lang="id"
   data-theme={props.defaultTheme ?? "light"}
   style={themeStyle}
 >
@@ -84,13 +83,6 @@ const themeStyle = themeStyleAttribute(themeData.theme);
       ) : null
     }
 
-    <script>
-      if (window.inEditorMode) {
-        import("../../live-editing");
-        import("../../editor-live-sync");
-      }
-    </script>
-
     <SeoHead
       site={seoData}
       title={props.title}
@@ -134,6 +126,5 @@ const themeStyle = themeStyleAttribute(themeData.theme);
     <div transition:animate={fade({ duration: "0.2s" })}>
       <slot />
     </div>
-    <ThemeSelector />
   </body>
 </html>

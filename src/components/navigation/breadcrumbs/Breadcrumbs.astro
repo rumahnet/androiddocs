@@ -3,13 +3,11 @@ import { breadcrumbListJsonLd } from "@components/utils/breadcrumbTrail";
 import Icon from "@core-elements/icon/Icon.astro";
 import breadcrumbsData from "@data/breadcrumbs.json";
 
-// `items` excludes the Home crumb. `currentProp` binds the last crumb: editing it renames the page.
-const { items = [], currentProp, class: className, ...htmlAttributes } = Astro.props;
+const { items = [], class: className, ...htmlAttributes } = Astro.props;
 
-const homeLabel = String(breadcrumbsData.homeLabel ?? "").trim() || "Home";
+const homeLabel = String(breadcrumbsData.homeLabel ?? "").trim() || "Beranda";
 const trail = [{ label: homeLabel, url: "/" }, ...items];
 
-// Nearest linkable ancestor — the target of the mobile back-link.
 const backTarget = trail
   .slice(0, -1)
   .reverse()
@@ -45,9 +43,6 @@ const structuredData = breadcrumbListJsonLd(items, {
               <a
                 class="breadcrumbs-link"
                 href={item.url}
-                data-editable={index === 0 ? "text" : undefined}
-                data-type={index === 0 ? "span" : undefined}
-                data-prop={index === 0 ? "@data[breadcrumbs].homeLabel" : undefined}
               >
                 {item.label}
               </a>
@@ -55,9 +50,6 @@ const structuredData = breadcrumbListJsonLd(items, {
               <span
                 class="breadcrumbs-current"
                 aria-current={isCurrent ? "page" : undefined}
-                data-editable={isCurrent && currentProp ? "text" : undefined}
-                data-type={isCurrent && currentProp ? "span" : undefined}
-                data-prop={isCurrent && currentProp ? currentProp : undefined}
               >
                 {item.label}
               </span>

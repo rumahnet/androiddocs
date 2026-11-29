@@ -1,25 +1,23 @@
 ---
-title: Pelacakan Lokasi GPS & Geofencing
-description: Cara memantau koordinat lokasi perangkat secara real-time, melihat riwayat rute perjalanan, dan membuat batas zona aman (Geofencing).
-group: Fitur Pemantauan
+title: Lokasi GPS
+description: Cara memantau koordinat lokasi perangkat Android secara real-time, melihat riwayat rute, dan membuat zona aman (Geofencing).
+group: Fitur
 order: 2
 showTableOfContents: true
 showFeedback: true
 showCopyPage: true
 showPager: true
 ---
-## Memantau Koordinat Lokasi Real-Time
+## Pelacakan Koordinat Real-Time
 
-Menu **GPS Locations** pada dashboard menampilkan titik koordinat terkini perangkat di atas peta interaktif lengkap dengan alamat perkiraan, tingkat akurasi meter, serta waktu pembaruan terakhir.
+Menu **GPS Locations** menampilkan posisi terkini perangkat Android di peta lengkap dengan alamat perkiraan, akurasi meter, serta cap waktu pembaruan terakhir.
 
-Di bagian bawah peta, tersedia tabel **Location History** untuk menelusuri titik-titik yang pernah dikunjungi perangkat berdasarkan rentang tanggal tertentu.
+Di bagian bawah peta terdapat riwayat perjalanan (**Location History**) untuk melihat daftar titik yang pernah dikunjungi berdasarkan tanggal dan jam tertentu.
 
-## Mengatur Zona Aman (Geofencing)
+## Pengaturan Zona Aman (Geofencing)
 
-Fitur **Geofencing** membantu Anda mendapatkan pemberitahuan otomatis tanpa harus terus-menerus memantau peta:
+1. Buka tab **Geofencing** pada dashboard lalu pilih **Add New Fence**.
+2. Tandai area penting seperti rumah, sekolah, atau kantor dan atur radius jarak aman (mulai dari 100 meter).
+3. Aktifkan notifikasi masuk (*Entry*) atau keluar (*Exit*) agar Anda langsung mendapat laporan ketika perangkat melintasi batas area tersebut.
 
-1. Buka tab **Geofencing** lalu klik **Add New Fence**.
-2. Tandai lokasi penting (misalnya rumah, sekolah, atau kantor) dan tentukan radius jarak aman (mulai dari 100 meter).
-3. Aktifkan notifikasi masuk (*Entry*) atau keluar (*Exit*) untuk menerima laporan instan ketika perangkat melewati batas area tersebut.
-
-<Alert variant="tip" title="Akurasi di Dalam Ruangan" text="Pastikan layanan lokasi (GPS) dan pemindaian Wi-Fi pada perangkat target aktif agar perkiraan lokasi tetap presisi meskipun perangkat berada di dalam gedung."/>
+<Alert variant="tip" title="Tips Akurasi Lokasi" text="Pastikan GPS dan pemindaian Wi-Fi pada pengaturan Lokasi Android aktif sehingga perkiraan titik tetap akurat saat berada di dalam ruangan."/>

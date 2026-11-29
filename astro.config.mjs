@@ -57,7 +57,7 @@ export default defineConfig({
       allowedHosts: true,
     },
     build: {
-      minify: "esbuild",
+      minify: "oxc",
       // Astro builds pages with target `esnext`, so without this the CSS minifier assumes
       // no browser needs a prefix and strips `-webkit-text-size-adjust` and friends.
       cssTarget: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"],

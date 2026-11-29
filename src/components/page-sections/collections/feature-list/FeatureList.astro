@@ -17,7 +17,7 @@ const {
   alignmentHorizontal = "start",
   items = [],
   columns = 2,
-  gap = "lg",
+  gap = "md",
   rounded = false,
   sectionLabel,
   maxContentWidth = "2xl",
@@ -69,22 +69,14 @@ const {
         class:list={["feature-list-frame", `gap-${gap}`]}
         style={`--feature-list-columns: ${columns}`}
       >
-        <ol class="feature-list-grid">
+        <ul class="feature-list-grid">
           {items?.map((item: FeatureItem) => (
             <li class="feature-list-item">
-              <span
-                class="feature-list-index"
-                aria-hidden="true"
-              />
-              <div class="feature-list-body">
-                <h3 class="feature-list-item-title">{item.title}</h3>
-                {item.description && (
-                  <p class="feature-list-item-description">{item.description}</p>
-                )}
-              </div>
+              <h3 class="feature-list-item-title">{item.title}</h3>
+              {item.description && <p class="feature-list-item-description">{item.description}</p>}
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     )
   }
@@ -116,15 +108,12 @@ const {
       }
 
       .feature-list-grid {
-        counter-reset: feature-index;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         list-style: none;
         margin: 0;
         padding: 0;
 
-        /* Exact track count: auto-fit would quietly add a column once the
-           container is wide enough. */
         @container (width >= 640px) {
           grid-template-columns: repeat(var(--feature-list-columns, 2), minmax(0, 1fr));
         }
@@ -135,39 +124,30 @@ const {
       }
 
       .feature-list-frame.gap-sm .feature-list-grid {
-        gap: 0 var(--spacing-lg);
+        gap: var(--spacing-sm);
       }
 
       .feature-list-frame.gap-md .feature-list-grid {
-        gap: 0 var(--spacing-xl);
+        gap: var(--spacing-md);
       }
 
       .feature-list-frame.gap-lg .feature-list-grid {
-        gap: 0 var(--spacing-2xl);
+        gap: var(--spacing-lg);
       }
 
       .feature-list-item {
-        align-items: baseline;
-        border-top: var(--border-width-sm) solid var(--color-border);
-        counter-increment: feature-index;
-        display: grid;
-        gap: var(--spacing-md);
-        grid-template-columns: 2.25rem minmax(0, 1fr);
+        background-color: var(--color-bg);
+        border: var(--border-width-sm) solid var(--color-border);
+        border-radius: var(--radius-md);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
         margin: 0;
-        padding-block: var(--spacing-lg);
+        padding: var(--spacing-lg);
       }
 
-      .feature-list-index::before {
-        color: var(--color-text-faint);
-        content: counter(feature-index, decimal-leading-zero);
-        font-family: var(--font-mono);
-        font-size: var(--font-size-xs);
-        font-variant-numeric: tabular-nums;
-        font-weight: var(--font-weight-semibold);
-      }
-
-      .feature-list-body {
-        min-width: 0;
+      &:has(> .outer-content > .background.bg-base) .feature-list-item {
+        background-color: var(--color-bg-surface);
       }
 
       .feature-list-item-title {
@@ -182,7 +162,7 @@ const {
         color: var(--color-text-muted);
         font-size: var(--font-size-sm);
         line-height: var(--line-height-relaxed);
-        margin: var(--spacing-xs) 0 0;
+        margin: 0;
       }
     }
   }

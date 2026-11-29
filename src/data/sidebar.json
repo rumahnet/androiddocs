@@ -2,19 +2,19 @@
   "homeLabel": "Beranda",
   "navGroups": [
     {
-      "name": "Panduan Dasar",
+      "name": "Dasar",
       "collapsed": false
     },
     {
-      "name": "Instalasi & Konfigurasi",
+      "name": "Instalasi",
       "collapsed": false
     },
     {
-      "name": "Fitur Pemantauan",
+      "name": "Fitur",
       "collapsed": false
     },
     {
-      "name": "Keamanan & Bantuan",
+      "name": "Bantuan",
       "collapsed": true
     }
   ]

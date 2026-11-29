@@ -8,12 +8,18 @@ const {
   size,
   alignmentHorizontal = "start",
   spaceBefore = "default",
+  prose = false,
   class: className,
   _component,
   ...htmlAttributes
 } = Astro.props;
 
-const markdownContent = renderMarkdown(text);
+const rawHtml = renderMarkdown(text);
+const markdownContent = prose
+  ? rawHtml
+      .replace(/<table>/g, '<div class="table-scroll"><table>')
+      .replace(/<\/table>/g, "</table></div>")
+  : rawHtml;
 
 const hasText = isNonEmptyString(text);
 const hasSlotContent = Astro.slots.has("default");
@@ -26,7 +32,12 @@ if (!_component && !hasText && !hasSlotContent) return;
   {...htmlAttributes}
 >
   <div
-    class:list={["text-inner", size && `size-${size}`, `align-${alignmentHorizontal}`]}
+    class:list={[
+      "text-inner",
+      prose && "prose",
+      size && `size-${size}`,
+      `align-${alignmentHorizontal}`,
+    ]}
     data-space-before={spaceBeforeAttr(spaceBefore)}
   >
     <slot>
@@ -41,6 +52,10 @@ if (!_component && !hasText && !hasSlotContent) return;
       --space-before: var(--space-before-tight);
 
       > .text-inner {
+        &.prose {
+          max-width: none;
+        }
+
         &.size-xs {
           --text-size: var(--font-size-xs);
         }

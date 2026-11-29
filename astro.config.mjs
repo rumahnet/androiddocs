@@ -60,6 +60,9 @@ export default defineConfig({
       // no browser needs a prefix and strips `-webkit-text-size-adjust` and friends.
       cssTarget: ["chrome111", "edge111", "firefox114", "safari16.4", "ios16.4"],
       chunkSizeWarningLimit: 1024,
+      rolldownOptions: {
+        external: ["@bruits/satteri-wasm32-wasi"],
+      },
     },
     plugins: [
       {
